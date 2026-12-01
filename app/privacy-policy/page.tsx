@@ -93,7 +93,7 @@ export default function PrivacyPolicyPage() {
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>Review and respond to your enquiry</li>
               <li>Understand the type of treatment support you are seeking</li>
-              <li>Introduce you to our authorised Turkish medical tourism partner where appropriate</li>
+              <li>Introduce you to our Turkish medical tourism partner where appropriate</li>
               <li>Communicate with you about your enquiry and next steps</li>
               <li>Maintain internal records of enquiries and consent</li>
               <li>Protect our website, business, and users against misuse or abuse</li>
@@ -118,7 +118,7 @@ export default function PrivacyPolicyPage() {
               Where you provide health-related or other sensitive information, we
               process that information on the basis of your explicit consent for the
               purposes of responding to your enquiry and, with your permission,
-              introducing you only to our independent Turkish medical tourism partner.
+              introducing you only to our Turkish medical tourism partner.
             </p>
           </div>
 
@@ -130,7 +130,7 @@ export default function PrivacyPolicyPage() {
               including:
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>Our independent authorised Turkish medical tourism partner, with your permission</li>
+              <li>Our Turkish medical tourism partner, with your permission</li>
               <li>Email and communications service providers</li>
               <li>Website, hosting, and technical service providers</li>
               <li>Professional advisers where necessary</li>
@@ -138,8 +138,7 @@ export default function PrivacyPolicyPage() {
             <p className="mt-2">
               We only share information that is reasonably necessary for the relevant
               purpose. Where an introduction is appropriate, this can include sharing
-              enquiry contact details and treatment interest with an independent
-              authorised medical tourism partner in Turkey, as explained at
+              enquiry contact details and treatment interest with a medical tourism partner in Turkey, as explained at
               the point of collection. Medical assessment, diagnosis, treatment planning,
               suitability decisions, and treatment outcomes remain the responsibility
               of the relevant provider, not CareBridge Health.
@@ -147,7 +146,7 @@ export default function PrivacyPolicyPage() {
             <p className="mt-2">
               For partner applications, we collect professional contact details, organisation
               type, authorisation status and licence references. With the applicant’s
-              permission, we may share these with our independent Turkish medical tourism
+              permission, we may share these with our Turkish medical tourism
               partner for evaluation. Clinical applicants should not submit patient data.
               The partner is responsible for its own assessment and data handling.
             </p>
@@ -156,7 +155,7 @@ export default function PrivacyPolicyPage() {
           <div>
             <h2 className="font-medium text-slate-900">6. International transfers</h2>
             <p className="mt-2">
-              Because CareBridge Health introduces patients to an independent medical tourism partner in Turkey, your personal data may be transferred to or accessed
+              Because CareBridge Health introduces patients to a medical tourism partner in Turkey, your personal data may be transferred to or accessed
               by organisations located outside the United Kingdom.
             </p>
             <p className="mt-2">
@@ -170,7 +169,7 @@ export default function PrivacyPolicyPage() {
             <h2 className="font-medium text-slate-900">7. Data minimisation</h2>
             <p className="mt-2">
               We ask that you only provide information you are comfortable sharing at
-              the initial enquiry stage. Please do not send extensive medical records or
+              the initial enquiry stage. Our introduction service is intended for adults aged 18 and over. Please do not send extensive medical records or
               unnecessary sensitive details unless specifically requested through an
               appropriate next step.
             </p>

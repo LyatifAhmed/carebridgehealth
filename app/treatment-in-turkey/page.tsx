@@ -4,7 +4,7 @@ import TreatmentLanding from "../components/TreatmentLanding";
 export const metadata: Metadata = {
   title: "Treatment in Turkey for International Patients | UK-Based Referral",
   description:
-    "Explore medical treatment in Turkey from the USA, UK, Canada, Europe and beyond. Explore Istanbul with independent UK-based patient referrals.",
+    "Explore medical treatment in Turkey from the USA, UK, Canada, Europe and beyond. Explore Istanbul with UK-based patient referrals.",
   alternates: {
     canonical: "/treatment-in-turkey",
   },
@@ -15,7 +15,7 @@ export default function TreatmentInTurkeyPage() {
     <TreatmentLanding
       eyebrow="Treatment in Turkey"
       title="Treatment in Turkey with clearer guidance before you commit"
-      intro="For international patients exploring private medical treatment in Turkey, CareBridge Health provides independent referral services from the UK. Whether you are based in the USA, UK, Canada, Europe or elsewhere, we introduce you to our independent medical tourism partner in Istanbul."
+      intro="For international patients exploring private medical treatment in Turkey, CareBridge Health provides referral services from the UK. Whether you are based in the USA, UK, Canada, Europe or elsewhere, we introduce you to our medical tourism partner in Istanbul."
       heroNote="Our role is not to replace a clinic or a doctor. We arrange introductions and help you understand the next steps. Our local partner can also arrange flights, accommodation and airport transfers on request, subject to a separate quote."
       extraLinks={[
         {
@@ -33,17 +33,17 @@ export default function TreatmentInTurkeyPage() {
       ]}
       suitableFor={[
         "Patients comparing treatment in Turkey with treatment options in their home country.",
-        "People looking for better value but wanting a more structured route than contacting clinics at random.",
+        "People comparing written quotes, provider credentials and the full costs of treatment.",
         "Patients who want help thinking through destination, timing, recovery, and treatment planning before making decisions.",
       ]}
       whyTurkey={[
         "A broad private healthcare landscape with clinics and hospitals across multiple specialties.",
-        "Competitive pricing compared with many Western private markets.",
+        "Compare like-for-like written quotes, including any additional charges; savings are not guaranteed.",
         "Istanbul offers a range of specialist pathways depending on treatment type and recovery priorities.",
       ]}
       processSteps={[
         "You tell us what treatment you are considering, your priorities, and your approximate timeframe.",
-        "We respond to your enquiry and offer an introduction to our independent Turkish partner in Istanbul.",
+        "We respond to your enquiry and offer an introduction to our Turkish partner in Istanbul.",
         "If appropriate, we guide you towards the consultation stage and help you prepare for treatment and travel planning.",
       ]}
       faq={[

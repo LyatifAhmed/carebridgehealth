@@ -29,7 +29,7 @@ export default function LaserEyeSurgeryTurkeyPage() {
       processSteps={[
         "You share your vision concerns and treatment goals.",
         "We help clarify the information providers may require for an initial review.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       faq={[
         {

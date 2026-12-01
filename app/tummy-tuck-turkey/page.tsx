@@ -13,9 +13,9 @@ export default function TummyTuckTurkeyPage() {
   return (
     <TreatmentLanding
       heroImage={{
-        src: "/tummy-tuck-abdominoplasty-turkey.webp",
-        alt: "Medical illustration of abdominal contouring and tummy tuck surgical planning",
-        caption: "AI-generated medical illustration for general information. Not a clinical photograph or a prediction of individual results.",
+        src: "/hero-medical.avif",
+        alt: "Illustrative medical consultation environment",
+        caption: "Illustrative image, not a partner facility, real patient or treatment result.",
       }}
       eyebrow="Tummy Tuck Turkey"
       title="Tummy tuck in Turkey with clearer planning before you travel"
@@ -28,13 +28,13 @@ export default function TummyTuckTurkeyPage() {
       ]}
       whyTurkey={[
         "Turkey is a recognised destination for cosmetic surgery procedures.",
-        "Many patients explore Turkey because of private healthcare access and overall value.",
+        "Compare individual provider quotes, surgical risks and aftercare before deciding.",
         "Careful provider selection matters because treatment plans can vary significantly.",
       ]}
       processSteps={[
         "You share your goals, concerns, and relevant background information.",
         "We help clarify what information providers may need for an initial review.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       faq={[
         {

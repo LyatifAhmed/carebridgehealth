@@ -6,12 +6,12 @@ export default function MedicalPartnerSection() {
     <section id="medical-partner" className="border-y border-slate-200 bg-white py-20 md:py-24" aria-labelledby="medical-partner-title">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-9 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">Our independent Turkish partner</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">Our Turkish partner</p>
           <h2 id="medical-partner-title" className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-slate-950 md:text-4xl">
-            An authorised medical tourism partner in Istanbul
+            Our medical tourism partner in Istanbul
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-600">
-            Our independent Turkish medical tourism partner is authorised in Turkey, led by a specialist doctor and works with an established network of healthcare professionals. CareBridge introduces patients to that company; the company coordinates doctor appointments. Medical decisions remain with the treating clinician.
+            Our Turkish medical tourism partner coordinates access to healthcare professionals in its network. Ask for the company’s current Turkish health tourism intermediary authorisation, issuing authority and reference number before proceeding. CareBridge introduces patients to that company; the company coordinates doctor appointments. Medical decisions remain with the treating clinician.
           </p>
         </div>
         <div className="grid overflow-hidden rounded-[30px] border border-slate-200 bg-[#fbfaf7] shadow-sm md:grid-cols-[0.85fr_1.5fr]">
@@ -22,14 +22,14 @@ export default function MedicalPartnerSection() {
             <p className="text-center text-xs font-medium tracking-wide">Provider details available during enquiry</p>
           </div>
           <div className="flex flex-col justify-center p-7 md:p-11">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800">Independent healthcare partner · Istanbul</p>
-            <h3 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">A doctor-led local network</h3>
-            <p className="mt-2 text-base font-medium text-slate-700">Obstetrics &amp; Gynaecology Specialist</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800">Medical tourism partner · Istanbul</p>
+            <h3 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">A separate medical tourism company</h3>
+            <p className="mt-2 text-base font-medium text-slate-700">Provider identity and credentials</p>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-600">
-              Our partner company is led by a specialist in obstetrics and gynaecology, who provides care in that specialty independently of CareBridge. The company coordinates other specialties through its own network. Patients should request the treating clinician's identity, credentials and provider details from the partner before proceeding. Clinical assessment, suitability, procedures and aftercare are the responsibility of the healthcare provider.
+              The partner coordinates appointments within its network. CareBridge does not appoint or verify treating clinicians. Patients should request the treating clinician's identity, credentials and provider details from the partner before proceeding. Clinical assessment, suitability, procedures and aftercare are the responsibility of the healthcare provider.
             </p>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
-              CareBridge is a marketing, introduction and referral business, not a clinic or an independent credential verification service. Patients should check the treating provider’s credentials and authorisations before committing. Our introduction service is free to patients. We receive a referral commission from our authorised Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
+              CareBridge is a marketing, introduction and referral business, not a clinic or an independent credential verification service. Patients should check the treating provider’s credentials and authorisations before committing. Our introduction service is free to patients. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="/#form" className="inline-flex items-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">

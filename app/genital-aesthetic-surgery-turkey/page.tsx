@@ -29,7 +29,7 @@ export default function GenitalAestheticSurgeryTurkeyPage() {
       processSteps={[
         "You share your concerns and treatment goals privately.",
         "We help clarify what information providers may need for an initial review.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       extraLinks={[
         { linkText: "Read about labiaplasty treatment options", href: "/labiaplasty-turkey" },

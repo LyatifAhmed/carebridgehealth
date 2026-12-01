@@ -5,7 +5,7 @@ import PartnerApplicationClient from "./PartnerApplicationClient";
 export const metadata: Metadata = {
   title: "Partner Application",
   description:
-    "Medical tourism companies can submit referral partnership enquiries. Clinics, hospitals and doctors may submit credentials for independent Turkish partner evaluation.",
+    "Medical tourism companies can submit referral partnership enquiries. Clinics, hospitals and doctors may submit credentials for Turkish partner evaluation.",
   alternates: {
     canonical: "/partner-application",
   },

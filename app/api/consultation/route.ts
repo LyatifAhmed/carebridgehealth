@@ -12,6 +12,7 @@ type ConsultationPayload = {
   location: string;
   timeframe: string;
   note: string;
+  adultConfirmed: boolean;
   consentDataProcessing: boolean;
   consentDisclaimer: boolean;
 };
@@ -87,6 +88,7 @@ function buildAdminHtml(
 
       <table style="border-collapse:collapse;width:100%;font-size:14px;">
         <tbody>
+          ${row("18+ confirmation", yesNo(data.adultConfirmed))}
           ${row("Data processing consent given", yesNo(data.consentDataProcessing))}
           ${row("Disclaimer accepted", yesNo(data.consentDisclaimer))}
           ${row("Submitted at", meta.submittedAt)}
@@ -127,7 +129,7 @@ function buildCustomerHtml(data: ConsultationPayload, leadId: string) {
         </p>
 
         <p style="margin:0 0 16px 0;color:#475569;">
-          CareBridge provides marketing, introductions and referrals only. With your permission, we can introduce you to our independent authorised Turkish medical tourism partner. Only that partner arranges medical appointments, treatment and optional travel services.
+          CareBridge provides marketing, introductions and referrals only. With your permission, we can introduce you to our Turkish medical tourism partner. Only that partner arranges medical appointments, treatment and optional travel services.
         </p>
 
         <div style="margin:24px 0;padding:16px 18px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -143,7 +145,7 @@ function buildCustomerHtml(data: ConsultationPayload, leadId: string) {
         </div>
 
         <p style="margin:0 0 16px 0;color:#475569;">
-          CareBridge Health is an independent introduction service and not a clinic or medical provider. Our introduction service is free to patients. We receive a referral commission from our authorised Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments. Any treatment, clinical review, suitability assessment, and medical decisions remain the responsibility of the relevant provider.
+          CareBridge Health is a commercial introduction service and not a clinic or medical provider. Our introduction service is free to patients. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments. Any treatment, clinical review, suitability assessment, and medical decisions remain the responsibility of the relevant provider.
         </p>
 
         <p style="margin:0;color:#475569;">
@@ -174,7 +176,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Antalya referrals are temporarily unavailable. Please select Istanbul or request guidance." }, { status: 400 });
     }
 
-    if (!data.consentDataProcessing || !data.consentDisclaimer) {
+    if (data.adultConfirmed !== true) {
+      return NextResponse.json({ error: "Introductions are available to adults aged 18 and over only." }, { status: 400 });
+    }
+
+    if (data.consentDataProcessing !== true || data.consentDisclaimer !== true) {
       return NextResponse.json(
         { error: "Required consent fields were not accepted." },
         { status: 400 }

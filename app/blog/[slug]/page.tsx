@@ -23,8 +23,8 @@ const editorialPhotos = {
 
 function editorialPhotoFor(slug: string) {
   if (slug === "gastric-sleeve-turkey-vs-uk-cost") return {
-    src: "/gastric-sleeve-turkey-vs-uk-cost.webp",
-    alt: "Gastric sleeve surgery illustration with London and Istanbul landmarks, representing UK and Turkey treatment cost comparisons",
+    src: "/hero-medical.avif",
+    alt: "Illustrative medical consultation environment",
     credit: "CareBridge Health",
   };
   if (/dental|veneers|hollywood-smile/.test(slug)) return editorialPhotos.dental;
@@ -71,11 +71,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.description,
       url: `https://www.carebridgehealth.co/blog/${post.slug}`,
       type: "article",
-      ...(slug === "gastric-sleeve-turkey-vs-uk-cost" ? { images: ["https://www.carebridgehealth.co/gastric-sleeve-turkey-vs-uk-cost.webp"] } : {}),
+      ...(slug === "gastric-sleeve-turkey-vs-uk-cost" ? { images: ["https://www.carebridgehealth.co/hero-medical.avif"] } : {}),
     },
     twitter: {
       card: "summary_large_image",
-      ...(slug === "gastric-sleeve-turkey-vs-uk-cost" ? { images: ["https://www.carebridgehealth.co/gastric-sleeve-turkey-vs-uk-cost.webp"] } : {}),
+      ...(slug === "gastric-sleeve-turkey-vs-uk-cost" ? { images: ["https://www.carebridgehealth.co/hero-medical.avif"] } : {}),
       title: post.title,
       description: post.description,
     },
@@ -191,6 +191,7 @@ export default async function BlogPostPage({ params }: Props) {
         <p className="mt-6 text-base leading-8 text-slate-600">
           {post.description}
         </p>
+        <aside className="mt-5 rounded-xl border border-teal-100 bg-teal-50 p-4 text-sm leading-6 text-slate-700">For adults aged 18 and over. CareBridge provides free introductions and receives referral commissions from its Turkish medical tourism partner when referred patients purchase services. This is general information, not medical advice or a recommendation.</aside>
 
         {editorialPhoto && (
           <figure className="mt-10 overflow-hidden rounded-[28px] border border-slate-200 bg-slate-100">
@@ -202,7 +203,7 @@ export default async function BlogPostPage({ params }: Props) {
               className="aspect-[16/9] w-full object-cover"
             />
             <figcaption className="px-5 py-3 text-xs leading-5 text-slate-500">
-              {post.slug === "gastric-sleeve-turkey-vs-uk-cost" ? "AI-generated medical illustration for general information; not a clinical photograph or a treatment outcome." : `Illustrative stock photograph, not a CareBridge partner clinic. Photo: ${editorialPhoto.credit}.`}
+              {editorialPhoto.src.startsWith("/") ? "Illustrative consultation image, not an actual patient, partner clinic or treatment outcome." : `Illustrative stock photograph, not a CareBridge partner clinic. Photo: ${editorialPhoto.credit}.`}
             </figcaption>
           </figure>
         )}

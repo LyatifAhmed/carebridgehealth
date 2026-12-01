@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const treatmentAreas = [
   {
     title: "Dental treatments",
-    desc: "Implants, veneers, full-mouth restoration, and smile design through clinics within the independent Turkish partner’s network.",
+    desc: "Implants, veneers, full-mouth restoration, and smile design through clinics within the Turkish partner’s network.",
     href: "/dental-treatment-turkey",
   },
   {
@@ -60,7 +60,7 @@ const processSteps = [
   },
   {
     title: "We receive your enquiry",
-    desc: "We respond to your enquiry and offer an introduction to our independent Turkish partner in Istanbul.",
+    desc: "We respond to your enquiry and offer an introduction to our Turkish partner in Istanbul.",
   },
   {
     title: "Receive clear next steps",
@@ -77,13 +77,14 @@ export default function TreatmentInIstanbulPage() {
       >
         <Image
           src="/istanbul-hero.avif"
-          alt="Private medical treatment coordination in Istanbul"
+          alt="Illustrative Istanbul setting"
           fill
           priority
           sizes="100vw"
           className="object-cover object-[center_30%]"
         />
         <div className="absolute inset-0 bg-slate-950/42" />
+        <span className="absolute right-4 bottom-4 z-20 rounded bg-slate-950/80 px-3 py-1 text-xs text-white">Illustrative image</span>
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/28 to-transparent" />
         <HeroCursor containerId="hero-section" />
 
@@ -102,12 +103,12 @@ export default function TreatmentInIstanbulPage() {
               </h1>
 
               <p className="mt-7 max-w-2xl text-base leading-8 text-white/82 md:text-lg">
-                We introduce international patients to our independent authorised Turkish medical tourism partner in Istanbul, which coordinates appointments with qualified healthcare professionals. Optional flight, hotel and airport transfer arrangements are available through the partner on request, subject to a separate quote.
+                We introduce international patients to our Turkish medical tourism partner in Istanbul, which coordinates appointments with treating healthcare professionals. Optional flight, hotel and airport transfer arrangements are available through the partner on request, subject to a separate quote. For adults aged 18 and over. Our introduction is free; we earn referral commissions from our Turkish partner when referred patients purchase services.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3 text-sm text-white/80">
                 <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm">
-                  Specialist-led care
+                  Referral to local providers
                 </span>
                 <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm">
                   Major medical city
@@ -176,11 +177,12 @@ export default function TreatmentInIstanbulPage() {
           <div className="relative h-[520px] w-full overflow-hidden rounded-[32px]">
             <Image
               src="/trust.avif"
-              alt="Trusted medical coordination in Istanbul"
+              alt="Illustrative healthcare scene, not a partner facility"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover object-[80%_center] md:object-center"
             />
+            <span className="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-1 text-xs text-slate-700">Illustrative image, not a partner facility</span>
           </div>
         </div>
       </section>
@@ -232,12 +234,13 @@ export default function TreatmentInIstanbulPage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-6 md:grid-cols-2 md:items-center">
           <div className="relative h-[560px] w-full overflow-hidden rounded-[32px]">
             <Image
-              src="/cosmetic-feature.avif"
-              alt="Structured private treatment planning in Istanbul"
+              src="/hero-medical.avif"
+              alt="Illustrative treatment planning scene"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover object-[30%_center] md:object-center"
             />
+            <span className="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-1 text-xs text-slate-700">Illustrative image, not a treatment result</span>
           </div>
 
           <div className="max-w-xl">
@@ -360,8 +363,8 @@ export default function TreatmentInIstanbulPage() {
 
       <section className="mx-auto max-w-5xl px-6 py-14 text-sm leading-7 text-slate-500">
         CareBridge Health provides marketing, introductions and referrals only.
-        Our independent Turkish medical tourism partner alone arranges appointments,
-        treatment and optional travel. Licensed clinicians deliver medical care.
+        Our Turkish medical tourism partner alone arranges appointments,
+        treatment and optional travel. Treating clinicians deliver medical care.
       </section>
 
       

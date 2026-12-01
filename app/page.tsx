@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title:
     "Medical Tourism in Turkey | International Patient Referrals",
   description:
-    "Explore treatment in Turkey from the USA, UK, Canada, Europe and beyond. Free introductions to an independent Istanbul medical tourism partner, which arranges appointments, treatment and optional travel.",
+    "Explore treatment in Turkey from the USA, UK, Canada, Europe and beyond. Free introductions to an Istanbul medical tourism partner, which arranges appointments, treatment and optional travel.",
   keywords: [
     "private medical treatment in Turkey",
     "medical treatment Turkey from UK",
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     title:
       "Medical Tourism in Turkey | International Patient Referrals",
     description:
-      "UK-based marketing, introductions and referrals to an independent Istanbul medical tourism partner, which arranges treatment and optional travel.",
+      "UK-based marketing, introductions and referrals to an Istanbul medical tourism partner, which arranges treatment and optional travel.",
     url: "https://www.carebridgehealth.co/",
     siteName: "CareBridge Health",
     images: [{
       url: "https://www.carebridgehealth.co/og-image.jpg",
       width: 1200,
       height: 630,
-      alt: "CareBridge Health — independent patient referrals for treatment in Turkey",
+      alt: "CareBridge Health — patient referrals for treatment in Turkey",
     }],
     locale: "en_GB",
     type: "website",
@@ -63,7 +63,7 @@ export default function HomePage() {
     url: "https://www.carebridgehealth.co/",
     logo: "https://www.carebridgehealth.co/logo.png",
     description:
-      "UK-based marketing, introduction and referral service introducing international patients to an independent medical tourism partner in Istanbul.",
+      "UK-based marketing, introduction and referral service introducing international patients to a medical tourism partner in Istanbul.",
     areaServed: ["United States", "United Kingdom", "Canada", "Europe", "Worldwide"],
     sameAs: [],
   };

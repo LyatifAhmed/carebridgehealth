@@ -14,10 +14,10 @@ export default function FounderSection() {
               Built from first-hand experience with patients and clinics.
             </h2>
             <p className="mt-5 text-base leading-8 text-slate-700">
-              After years supporting patients and their families in a medical clinic, I saw how much clearer communication and thoughtful coordination could improve the experience on both sides. I created CareBridge Health to connect international patients with an established medical tourism network in Istanbul through my personal healthcare relationships. Our local partner is a specialist doctor with an existing healthcare network and optional travel support.
+              After years supporting patients and their families in a medical clinic, I saw how much clearer communication and thoughtful coordination could improve the experience on both sides. I created CareBridge Health to connect international patients with an established medical tourism network in Istanbul through my personal healthcare relationships. Our Turkish partner coordinates appointments within its network and can separately quote optional travel.
             </p>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              I am not a medical provider. CareBridge introduces patients to our authorised Turkish medical tourism partner, which coordinates appointments. Independent clinicians remain responsible for assessment, treatment and aftercare.
+              I am not a medical provider. CareBridge introduces patients to our Turkish medical tourism partner, which coordinates appointments. Independent clinicians remain responsible for assessment, treatment and aftercare.
             </p>
           </div>
           <div className="mt-8 flex flex-col gap-5 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">

@@ -6,15 +6,15 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     question: "Does CareBridge arrange doctor appointments or treatment?",
-    answer: "No. CareBridge provides marketing, introductions and referrals only. Our independent Turkish medical tourism partner alone arranges appointments, treatment and optional travel. Licensed clinicians provide clinical care and aftercare.",
+    answer: "No. CareBridge provides marketing, introductions and referrals only. Our Turkish medical tourism partner alone arranges appointments, treatment and optional travel. Treating clinicians provide clinical care and aftercare.",
   },
   {
     question: "Why use CareBridge instead of contacting a clinic directly?",
-    answer: "You can always contact a clinic directly. Our value is a personal introduction through our doctor-led local medical tourism partner’s established network in Istanbul, with a UK-based point of contact and optional travel arranged by the independent Turkish partner. We do not independently verify unrelated clinics or guarantee outcomes.",
+    answer: "You can always contact a clinic directly. Our value is a personal introduction through our local medical tourism partner’s established network in Istanbul, with a UK-based point of contact and optional travel arranged by the Turkish partner. We do not independently verify unrelated clinics or guarantee outcomes.",
   },
   {
     question: "Who arranges flights, accommodation and airport transfers?",
-    answer: "Our authorised Turkish medical tourism partner, not CareBridge, can arrange these optional services on request, subject to availability and a separate quote. Travel is not included in the free enquiry, and you can book independently.",
+    answer: "Our Turkish medical tourism partner, not CareBridge, can arrange these optional services on request, subject to availability and a separate quote. Travel is not included in the free enquiry, and you can book independently.",
   },
   {
     question: "Is treatment in Turkey safe?",
@@ -24,12 +24,12 @@ const faqs = [
   {
     question: "Do I pay CareBridge Health or the clinic?",
     answer:
-      "Our introduction is free. We receive a referral commission from our independent Turkish partner based on purchased services. Patients pay and contract directly with the relevant independent provider, never CareBridge.",
+      "Our introduction is free. We receive a referral commission from our Turkish partner based on purchased services. Patients pay and contract directly with the relevant independent provider, never CareBridge.",
   },
   {
     question: "Are you a clinic?",
     answer:
-      "No. CareBridge Health is not a hospital, clinic, or medical provider. We help patients navigate treatment options and introduce patients to our authorised Turkish partner, which coordinates access to its own network.",
+      "No. CareBridge Health is not a hospital, clinic, or medical provider. We help patients navigate treatment options and introduce patients to our Turkish partner, which coordinates access to its own network.",
   },
   {
     question: "Can I speak to a doctor before travelling?",

@@ -88,7 +88,7 @@ export default function PartnerApplicationClient() {
 
             <p className="mt-6 text-base leading-8 text-slate-600 md:text-lg">
               CareBridge Health provides marketing, introductions and referrals only.
-              We welcome applications from independently authorised Turkish medical
+              We welcome applications from Turkish medical
               tourism companies. Clinics, hospitals and doctors may submit their
               details for consideration by our existing Turkish medical tourism partner.
             </p>
@@ -254,7 +254,7 @@ export default function PartnerApplicationClient() {
 
               <label className="flex gap-3 text-sm leading-6 text-slate-600">
                 <input type="checkbox" required checked={form.sharingConsent === "yes"} onChange={(e) => update("sharingConsent", e.target.checked ? "yes" : "")} />
-                I agree that CareBridge may share my application and professional contact details with its independent Turkish medical tourism partner for evaluation. I will not include patient data or sensitive records.
+                I agree that CareBridge may share my application and professional contact details with its Turkish medical tourism partner for evaluation. I will not include patient data or sensitive records.
               </label>
               <p className="text-xs leading-6 text-slate-500">
                 By submitting this form, you confirm that the information
@@ -273,7 +273,7 @@ export default function PartnerApplicationClient() {
 
             {submitted ? (
               <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
-                Application received. Clinical applications may be passed to our independent Turkish partner for review. Submission is not approval.
+                Application received. Clinical applications may be passed to our Turkish partner for review. Submission is not approval.
               </div>
             ) : null}
           </div>

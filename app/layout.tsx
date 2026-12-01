@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "CareBridge Health provides UK-based marketing, introductions and referrals to an independent Turkish medical tourism partner in Istanbul, which arranges appointments, treatment and optional travel.",
+    "CareBridge Health provides UK-based marketing, introductions and referrals to a Turkish medical tourism partner in Istanbul, which arranges appointments, treatment and optional travel.",
 
   keywords: [
     "medical treatment in Turkey from the UK",

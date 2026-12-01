@@ -23,7 +23,7 @@ export const isTreatmentInTurkeySafeForUkPatients: BlogPost = {
       {
         type: "paragraph",
         content:
-          "For patients based in the UK, the biggest risk is not necessarily the treatment itself, but the lack of structure in how the decision is approached. Many patients start by comparing prices or reacting to what they see on social media. While cost differences can be significant compared to private treatment in the UK, price alone should never be the deciding factor.",
+          "For patients based in the UK, the procedure itself carries risks, and informed planning is important. Many patients start by comparing prices or reacting to what they see on social media. Price alone should never be the deciding factor.",
       },
       {
         type: "paragraph",
@@ -92,7 +92,7 @@ export const isTreatmentInTurkeySafeForUkPatients: BlogPost = {
     ],
     ctaTitle: "Considering treatment in Turkey?",
     ctaText:
-      "If you are exploring options, you can request a free introduction to better understand your situation, possible next steps, and how to request an introduction to our independent Istanbul partner (Antalya referrals are paused).",
+      "If you are exploring options, you can request a free introduction to better understand your situation, possible next steps, and how to request an introduction to our Istanbul partner (Antalya referrals are paused).",
     ctaLinks: [
       {
         label: "Request a free introduction",

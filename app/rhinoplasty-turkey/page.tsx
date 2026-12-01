@@ -29,7 +29,7 @@ export default function RhinoplastyTurkeyPage() {
       processSteps={[
         "You share what you are considering, your main concerns, and whether this is a first rhinoplasty or revision case.",
         "We help clarify what information and questions matter before moving forward.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       faq={[
         {

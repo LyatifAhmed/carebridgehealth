@@ -96,7 +96,7 @@ export const istanbulOrAntalyaForTreatmentInTurkey: BlogPost = {
     ],
     ctaTitle: "Request an introduction in Istanbul",
     ctaText:
-      "CareBridge introductions are currently available only through our independent Turkish medical tourism partner in Istanbul. Antalya referrals are paused.",
+      "CareBridge introductions are currently available only through our Turkish medical tourism partner in Istanbul. Antalya referrals are paused.",
     ctaLinks: [
       {
         label: "Explore Istanbul",

@@ -11,6 +11,7 @@ type ChatMessage = {
 };
 
 const MAX_USER_MESSAGES = 5;
+const REFERRAL_DISCLOSURE = "CareBridge offers free introductions for adults aged 18 and over and receives referral commissions from its Turkish medical tourism partner when referred patients purchase services.";
 const PARTNER_CLOSED_REPLY = "Thank you for your interest. We are not currently accepting new partnership applications. If a suitable opportunity arises, we will contact existing applicants directly. There is no need to apply again.";
 
 function isPartnerEnquiry(value: string) {
@@ -19,27 +20,27 @@ function isPartnerEnquiry(value: string) {
 
 const faqReplies: Record<string, string> = {
   travel: "Our local medical tourism partner in Istanbul can arrange optional flight tickets, accommodation and airport transfers on request, subject to availability and a separate quote. You can also book independently.",
-  network: "We introduce patients to our independent authorised Turkish medical tourism company in Istanbul. That company coordinates consultations with healthcare professionals in its network. We do not independently verify unrelated clinics, provide medical advice or guarantee outcomes. You can contact a clinic directly if you prefer.",
+  network: "We introduce patients to our Turkish medical tourism partner company in Istanbul. That company coordinates consultations with healthcare professionals in its network. We do not independently verify unrelated clinics, provide medical advice or guarantee outcomes. You can contact a clinic directly if you prefer.",
   process:
-    "CareBridge handles marketing, introductions and referrals only. With your permission we introduce you to our independent Turkish medical tourism partner in Istanbul. Only that partner arranges appointments, treatment and optional travel; licensed clinicians assess suitability and deliver care.",
+    "CareBridge handles marketing, introductions and referrals only. With your permission we introduce you to our Turkish medical tourism partner in Istanbul. Only that partner arranges appointments, treatment and optional travel; treating clinicians assess suitability and deliver care.",
   "womens-health":
     "Yes — we can help with selected women’s health and specialist gynaecological enquiries, particularly through Istanbul. These cases are approached with more privacy, more care, and a more general information and referral process before travel.",
   hair:
-    "You can request an introduction to our independent Turkish medical tourism partner for hair transplant enquiries. It arranges consultations; only clinicians can assess suitability.",
+    "You can request an introduction to our Turkish medical tourism partner for hair transplant enquiries. It arranges consultations; only clinicians can assess suitability.",
   dental:
-    "You can request an introduction to our independent Turkish medical tourism partner for dental enquiries. It arranges consultations; clinicians determine treatment options.",
+    "You can request an introduction to our Turkish medical tourism partner for dental enquiries. It arranges consultations; clinicians determine treatment options.",
   eye:
-    "You can request an introduction to our independent Turkish medical tourism partner for eye treatment enquiries. It arranges consultations; clinicians determine treatment options.",
+    "You can request an introduction to our Turkish medical tourism partner for eye treatment enquiries. It arranges consultations; clinicians determine treatment options.",
   istanbul:
-    "Our introductions are currently limited to our independent Turkish medical tourism partner in Istanbul. It handles all appointment and treatment arrangements. Antalya is paused.",
+    "Our introductions are currently limited to our Turkish medical tourism partner in Istanbul. It handles all appointment and treatment arrangements. Antalya is paused.",
   antalya:
-    "Antalya referrals are temporarily unavailable. CareBridge Health only offers introductions to its independent partner in Istanbul.",
+    "Antalya referrals are temporarily unavailable. CareBridge Health only offers introductions to its partner in Istanbul.",
   cost:
     "Cost can vary a lot depending on the treatment, clinic level, destination, and how much support is included around the journey. In most cases, the more useful starting point is understanding fit first, then narrowing down realistic options.",
   safety:
     "Safety depends far more on clinic quality, case assessment, communication, and aftercare planning than on destination alone. A more careful selection process usually matters more than headline pricing.",
   consultation:
-    "Send a free enquiry if you would like an introduction to our authorised Turkish medical tourism partner. The partner coordinates appointments and clinicians assess suitability.",
+    "Adults aged 18 and over may send a free enquiry for an introduction. We receive a referral commission from our Turkish partner when referred patients purchase services. The partner coordinates appointments and clinicians assess suitability.",
 };
 
 function normalizeFaqKey(value: string) {
@@ -80,7 +81,7 @@ export async function POST(req: NextRequest) {
     if (!Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json({
         reply:
-          "Hello — I can help with referral process, treatment categories, destinations, and the best next step before you submit an introduction request.",
+          "Hello — I can explain our referral process. CareBridge offers free introductions for adults aged 18 and over and receives referral commissions from its Turkish medical tourism partner when referred patients purchase services.",
       });
     }
 
@@ -90,10 +91,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ reply: PARTNER_CLOSED_REPLY, usedFaq: true });
     }
 
+    if (userMessages.some(message => /\b(?:i am|i'm|i’m|im|aged|age is)\s+(?:[0-9]|1[0-7])\b|\bunder[ -]?18\b/i.test(message.content))) {
+      return NextResponse.json({ reply: "Our introduction service is for adults aged 18 and over. We cannot facilitate treatment introductions for minors." });
+    }
+
     if (userMessages.length > MAX_USER_MESSAGES) {
       return NextResponse.json({
         reply:
-          "I’ve shared the key guidance I can here. The best next step now is to submit the consultation form so your situation can be reviewed more carefully by email.",
+          "I’ve shared the key guidance I can here. Adults aged 18 and over can submit a free introduction request. We receive referral commissions from our Turkish partner when referred patients purchase services.",
         limitReached: true,
       });
     }
@@ -103,7 +108,7 @@ export async function POST(req: NextRequest) {
 
     if (faqReply) {
       return NextResponse.json({
-        reply: faqReply,
+        reply: `${faqReply}\n\n${REFERRAL_DISCLOSURE}`,
         usedFaq: true,
       });
     }
@@ -111,7 +116,7 @@ export async function POST(req: NextRequest) {
     const recentMessages = messages.slice(-8);
 
     const systemPrompt = `
-You are the CareBridge Health website assistant for a UK-based independent marketing, introduction and referral service focused on Turkey and international patients, including the USA, UK, Canada and Europe. Do not assume visitors live in the UK.
+You are the CareBridge Health website assistant for a UK-based marketing, introduction and referral service focused on Turkey and international patients, including the USA, UK, Canada and Europe. Do not assume visitors live in the UK.
 
 Brand positioning:
 - calm
@@ -127,12 +132,12 @@ What the business does:
 - activity is strictly limited to marketing, introductions and referrals. Never offer to arrange or book appointments, treatment, travel, quotes or clinical assessment on behalf of patients.
 - New partnership applications are temporarily closed. Do not invite clinics, doctors or companies to apply, submit credentials, use the patient enquiry form, or contact the Turkish partner for partnership purposes. Existing applicants need not apply again; CareBridge will contact them directly if a suitable opportunity arises. CareBridge does not appoint doctors or clinics.
 - helps international patients think more clearly about treatment in Turkey
-- currently offers introductions to the independent partner in Istanbul only; Antalya is temporarily unavailable
+- currently offers introductions to the partner in Istanbul only; Antalya is temporarily unavailable
 - helps patients understand likely next steps before submitting an enquiry
-- introduces patients only to its independent authorised Turkish medical tourism company in Istanbul, led by a specialist doctor; that company coordinates medical appointments and access to its own clinician network
+- introduces patients only to its Turkish medical tourism partner company in Istanbul; that company coordinates medical appointments and access to its own clinician network
 - the local partner can arrange optional flight tickets, accommodation and airport transfers, subject to availability and separate quotes; patients may book independently
 - does NOT independently verify unrelated doctors or clinics, guarantee credentials, or promise treatment safety
-- receives a referral commission from the Turkish medical tourism company based on referred patients' purchased services; never charges patients or collects their payments; disclose this when relevant
+- receives a referral commission from the Turkish medical tourism company based on referred patients' purchased services; never charges patients or collects their payments; disclose this before suggesting any introduction or referral, including that it is a commercial relationship and not an impartial comparison
 - does not book medical appointments, sell treatments or travel packages, or employ treating doctors
 - does NOT provide medical advice
 - does NOT diagnose
@@ -163,7 +168,10 @@ Safety rules:
 - never tell the user a treatment is suitable for them
 - never estimate outcomes
 - never say a clinic is definitely the right choice
-- avoid exact pricing unless provided by the site content
+- do not provide unsubstantiated exact prices, savings or comparisons; advise patients to obtain comparable written quotes directly from providers
+- introductions are for adults aged 18 and over only; do not encourage cosmetic procedures or referrals for under-18s
+- never describe CareBridge as independent or impartial, claim verified credentials or partner authorisation without documentary evidence, or present medical travel as a holiday
+- surgery carries risks; do not trivialise treatment or promise results
 - if the question is clinical, keep it general and encourage a proper consultation and provider review
 
 Closing style:
@@ -193,13 +201,13 @@ Write the next assistant reply.`;
       response.output_text?.trim() ||
       "The best next step is to submit an introduction request so we can respond about an introduction.";
 
-    return NextResponse.json({ reply });
+    return NextResponse.json({ reply: `${reply}\n\n${REFERRAL_DISCLOSURE}` });
   } catch (error) {
     console.error("chat route error", error);
 
     return NextResponse.json({
       reply:
-        "The assistant is temporarily unavailable at the moment, but you can still submit an introduction request using the form and we’ll review it by email.",
+        "The assistant is temporarily unavailable. Adults aged 18 and over can submit a free introduction request; we earn referral commissions from our Turkish partner when referred patients purchase services.",
     });
   }
 }

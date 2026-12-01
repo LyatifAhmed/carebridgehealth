@@ -143,7 +143,8 @@ export default function BlogPage() {
           CareBridge Insights
         </p>
 
-        <h1 className="mt-4 max-w-4xl text-4xl font-semibold tracking-[-0.03em] md:text-6xl">
+        <p className="text-sm leading-6 text-slate-600">For adults aged 18 and over. Our introductions are free; CareBridge earns referral commissions from its Turkish medical tourism partner when referred patients purchase services.</p>
+          <h1 className="mt-4 max-w-4xl text-4xl font-semibold tracking-[-0.03em] md:text-6xl">
           Guidance for patients considering treatment in Turkey
         </h1>
 
@@ -170,6 +171,7 @@ export default function BlogPage() {
               <Link key={post.href} href={post.href} className="group overflow-hidden rounded-[24px] border border-teal-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                 <EditorialImage src={articleImage(post.href)} alt="Illustrative healthcare photography" className="aspect-[16/10] w-full object-cover" />
                 <div className="p-6">
+                  <p className="mb-2 text-xs text-slate-500">Illustrative image, not a patient result or partner clinic.</p>
                   <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">Featured guide</p>
                   <h3 className="mt-3 text-xl font-semibold leading-snug">{post.title}</h3>
                   <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">{post.description}</p>
@@ -197,6 +199,7 @@ export default function BlogPage() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
+                <p className="mb-2 text-xs text-slate-500">Illustrative image, not a patient result or partner clinic.</p>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
                   Patient guide
                 </p>

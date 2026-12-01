@@ -23,13 +23,13 @@ export default function CosmeticSurgeryTurkeyPage() {
       ]}
       whyTurkey={[
         "Private cosmetic surgery options are widely available across multiple cities.",
-        "Many patients look for better value than domestic private treatment.",
+        "Patients can compare written quotes, suitability, risks and aftercare with their treating clinician.",
         "Turkey remains one of the most talked-about destinations in this category.",
       ]}
       processSteps={[
         "You tell us what procedure you are considering and any concerns around timing, recovery, and expectations.",
         "We help you think through key decision points before moving ahead.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       faq={[
         {
@@ -38,9 +38,9 @@ export default function CosmeticSurgeryTurkeyPage() {
             "No. Suitability depends on your health, expectations, treatment type, recovery needs, and whether travelling for surgery makes sense in your case.",
         },
         {
-          question: "Can I combine surgery with a holiday?",
+          question: "How should I plan travel around surgery?",
           answer:
-            "Recovery should come first. While some destinations are attractive, post-operative care and sensible recovery planning are more important than treating the trip like a holiday.",
+            "Surgery is a serious medical decision, not a holiday. Discuss recovery, complications, travel timing and fitness to fly directly with your clinician before booking any travel.",
         },
         {
           question: "Do you help choose between Antalya and Istanbul?",

@@ -93,7 +93,7 @@ function buildApplicantHtml(data: {
         </p>
 
         <p style="margin:0 0 16px 0;color:#475569;">
-          We have received your application. Medical tourism companies are considered for referral relationships subject to authorisation checks. Clinic, hospital and doctor applications may be shared with our independent Turkish medical tourism partner for its own evaluation.
+          We have received your application. Medical tourism companies are considered for referral relationships subject to authorisation checks. Clinic, hospital and doctor applications may be shared with our Turkish medical tourism partner for its own evaluation.
         </p>
 
         <div style="margin:24px 0;padding:16px 18px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -137,7 +137,7 @@ export async function POST(req: NextRequest) {
     const organisationType = typeof body.organisationType === "string" ? body.organisationType : "";
     const authorisation = typeof body.authorisation === "string" ? body.authorisation : "";
     const documentReference = typeof body.documentReference === "string" ? body.documentReference.trim() : "";
-    const reviewRoute = organisationType === "medical-tourism-company" ? "Referral partnership review — verify authorisation before approval" : "Independent Turkish partner evaluation only — no direct clinical appointment by CareBridge";
+    const reviewRoute = organisationType === "medical-tourism-company" ? "Referral partnership review — verify authorisation before approval" : "Turkish partner evaluation only — no direct clinical appointment by CareBridge";
 
     if (!name || !clinic || !email || !specialty ||
       !["medical-tourism-company", "clinic-hospital", "doctor", "other"].includes(organisationType) ||

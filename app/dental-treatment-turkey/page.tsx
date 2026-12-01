@@ -21,13 +21,13 @@ export default function DentalTreatmentTurkeyPage() {
       ]}
       whyTurkey={[
         "Turkey is a widely discussed destination for private dental care.",
-        "Many patients see a significant cost difference versus local private treatment.",
+        "Compare written quotes for the same procedure and inclusions; savings are not guaranteed.",
         "There is strong interest in combining treatment with a short stay abroad.",
       ]}
       processSteps={[
         "You tell us what treatment you are exploring and what concerns or priorities you have.",
         "We help clarify the planning stage, what questions matter, and what to consider before proceeding.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       faq={[
         {

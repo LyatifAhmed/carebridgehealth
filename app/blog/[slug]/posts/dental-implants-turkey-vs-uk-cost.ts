@@ -9,7 +9,7 @@ export const dentalImplantsTurkeyVsUkCost: BlogPost = {
       {
         type: "paragraph",
         content:
-          "Dental implants are one of the most common reasons UK patients explore treatment in Turkey. The cost difference can be significant, but implant treatment should never be judged by price alone.",
+          "Dental implants are one of the most common reasons UK patients explore treatment in Turkey. Costs depend on the individual written quote and inclusions; implant treatment should never be judged by price alone.",
       },
       {
         type: "heading",

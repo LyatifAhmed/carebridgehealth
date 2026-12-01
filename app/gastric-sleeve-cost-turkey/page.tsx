@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import TreatmentLanding from "../components/TreatmentLanding";
 
 export const metadata: Metadata = {
-  openGraph: { images: ["https://www.carebridgehealth.co/gastric-sleeve-surgery-turkey.webp"] },
-  twitter: { card: "summary_large_image", images: ["https://www.carebridgehealth.co/gastric-sleeve-surgery-turkey.webp"] },
+  openGraph: { images: ["https://www.carebridgehealth.co/hero-medical.avif"] },
+  twitter: { card: "summary_large_image", images: ["https://www.carebridgehealth.co/hero-medical.avif"] },
   alternates: { canonical: "/gastric-sleeve-cost-turkey" },
   title: "Gastric Sleeve Cost Turkey 2026: Prices, Packages & Recovery",
   description: "Discover gastric sleeve surgery prices in Turkey, what's included, recovery expectations and how to compare treatment providers.",
@@ -13,9 +13,9 @@ export default function GastricSleeveCostTurkeyPage() {
   return (
     <TreatmentLanding
       heroImage={{
-        src: "/gastric-sleeve-surgery-turkey.webp",
-        alt: "Illustration of the stomach before and after sleeve gastrectomy, alongside medical and travel planning symbols",
-        caption: "AI-generated medical illustration for general information. Travel and accommodation are optional and may be quoted separately.",
+        src: "/hero-medical.avif",
+        alt: "Illustrative medical consultation environment",
+        caption: "Illustrative image, not a partner facility, real patient or treatment result.",
       }}
       eyebrow="Gastric sleeve cost Turkey"
       title="Understanding gastric sleeve surgery costs in Turkey"
@@ -34,7 +34,7 @@ export default function GastricSleeveCostTurkeyPage() {
       processSteps={[
         "You explain your goals and current situation.",
         "We help clarify common planning questions and treatment considerations.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       faq={[
         {
@@ -50,7 +50,7 @@ export default function GastricSleeveCostTurkeyPage() {
         {
           question: "Can suitability be confirmed remotely?",
           answer:
-            "An initial review may be possible remotely, but final suitability decisions must come from qualified healthcare professionals.",
+            "An initial review may be possible remotely, but final suitability decisions must come from treating healthcare professionals.",
         },
       ]}
     />

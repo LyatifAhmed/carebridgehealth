@@ -10,7 +10,7 @@ export const whatNobodyTellsYouAboutSurgeryInTurkey: BlogPost = {
       {
         type: "paragraph",
         content:
-          "For many UK-based patients, treatment in Turkey has become a serious option. The reasons are obvious — shorter waiting times, access to private treatment, and often significantly lower costs compared to the UK.",
+          "For many UK-based patients, treatment in Turkey has become a serious option. Patients may compare availability, private treatment options and individual written quotes. No price or waiting-time advantage is guaranteed.",
       },
       {
         type: "paragraph",
@@ -42,7 +42,7 @@ export const whatNobodyTellsYouAboutSurgeryInTurkey: BlogPost = {
       {
         type: "paragraph",
         content:
-          "While packages may include hotels and transfers, what matters more is how your case is assessed and how flexible the treatment plan actually is. Lower prices often reflect less individualisation and less pre-assessment.",
+          "While packages may include hotels and transfers, what matters more is how your case is assessed and how flexible the treatment plan actually is. Ask exactly what is included in each quote, regardless of price.",
       },
       {
         type: "heading",

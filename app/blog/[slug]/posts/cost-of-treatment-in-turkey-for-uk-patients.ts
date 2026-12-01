@@ -13,27 +13,11 @@ export const costOfTreatmentInTurkeyForUkPatients: BlogPost = {
       },
       {
         type: "heading",
-        content: "Typical treatment cost ranges in Turkey",
+        content: "How to request a comparable treatment quote",
       },
       {
         type: "paragraph",
-        content:
-          "Costs can vary significantly depending on the clinic, the complexity of the procedure, and the level of service included. However, for UK patients, some general ranges can help set expectations.",
-      },
-      {
-        type: "bulletList",
-        items: [
-          "Hair transplant: £1,500 – £3,500",
-          "Dental implants (per implant): £400 – £900",
-          "Veneers (per tooth): £150 – £350",
-          "Cosmetic surgery (e.g. rhinoplasty): £2,500 – £5,500",
-          "Weight loss surgery: £3,500 – £7,000",
-        ],
-      },
-      {
-        type: "paragraph",
-        content:
-          "These figures are indicative and not fixed. Some clinics may offer lower prices, while others position themselves at a higher level based on facilities, surgeon experience, and overall patient experience.",
+        content: "We do not publish indicative prices without a dated, substantiated basis. Request written quotes directly from providers in both countries for the same procedure, clinician assessment, inclusions, currency, taxes, travel and aftercare. CareBridge does not set treatment prices or guarantee a saving.",
       },
       {
         type: "heading",

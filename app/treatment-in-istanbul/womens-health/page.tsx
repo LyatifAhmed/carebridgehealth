@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title:
     "Women’s Health Treatments in Istanbul for International Patients",
   description:
-    "Explore women’s health and gynaecological procedures in Istanbul through CareBridge Health. Discreet coordination, clinics within the independent Turkish partner’s network, and UK-based guidance for patients seeking clarity before travelling.",
+    "Explore women’s health and gynaecological procedures in Istanbul through CareBridge Health. Discreet coordination, clinics within the Turkish partner’s network, and UK-based guidance for patients seeking clarity before travelling.",
   keywords: [
     "women's health Turkey",
     "women's health treatment Istanbul",
@@ -61,7 +61,7 @@ const faqItems = [
   },
   {
     q: "Can CareBridge Health provide medical advice?",
-    a: "No. CareBridge Health is an independent referral service. Medical suitability, provider decisions, and treatment outcomes remain the responsibility of the relevant medical provider.",
+    a: "No. CareBridge Health is a referral service. Medical suitability, provider decisions, and treatment outcomes remain the responsibility of the relevant medical provider.",
   },
 ];
 
@@ -143,7 +143,7 @@ export default function WomensHealthIstanbulPage() {
               </h1>
               <p className="mt-6 max-w-xl text-base leading-8 text-slate-700 md:text-lg">
                 Considering treatment in Turkey? Tell us what you’re looking for.
-                We’ll introduce you to our authorised Turkish medical tourism partner, which coordinates consultations with independent specialists. You decide whether to proceed.
+                We’ll introduce you to our Turkish medical tourism partner, which coordinates consultations with independent specialists. You decide whether to proceed. For adults aged 18 and over. Our introduction is free and CareBridge receives referral commissions from its Turkish partner when referred patients purchase services.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="/#form" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#075f63] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-950/10 transition hover:bg-[#064c50]">Start a free enquiry</a>
@@ -258,7 +258,7 @@ export default function WomensHealthIstanbulPage() {
             <div className="self-center rounded-[30px] border border-[#d9e6e2] bg-white p-7 shadow-[0_16px_48px_rgba(15,23,42,0.04)] md:p-9">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-800">An easier first step</p>
               <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">You can ask questions before deciding.</h3>
-              <p className="mt-4 text-sm leading-7 text-slate-600">Our enquiry and introduction service is free. We can help arrange the next conversation, while independent clinicians explain whether a procedure is suitable, including risks, costs and aftercare.</p>
+              <p className="mt-4 text-sm leading-7 text-slate-600">Our enquiry and introduction service is free. We can introduce you to the partner, while independent clinicians explain whether a procedure is suitable, including risks, costs and aftercare.</p>
               <div className="mt-7 border-t border-slate-200 pt-6">
                 <p className="text-sm font-semibold text-slate-900">Your privacy comes first</p>
                 <p className="mt-2 text-sm leading-7 text-slate-600">You don’t need to send medical records to CareBridge. Share sensitive medical information directly with your healthcare professional.</p>
@@ -401,7 +401,7 @@ export default function WomensHealthIstanbulPage() {
               </p>
 
               <p className="mt-4 text-sm leading-7 text-slate-500">
-                CareBridge Health is an independent referral service and not
+                CareBridge Health is a referral service and not
                 a clinic or medical provider.
               </p>
 
@@ -426,8 +426,8 @@ export default function WomensHealthIstanbulPage() {
 
         <section className="mx-auto max-w-5xl px-6 py-14 text-sm leading-7 text-slate-500">
           CareBridge Health is not a clinic or medical provider. We act as an
-          independent referral service connecting patients with third-party
-          clinics and Turkey-licensed medical providers. All treatments,
+          referral service connecting patients with third-party
+          clinics and medical providers in Turkey. All treatments,
           clinical decisions, suitability assessments, and medical outcomes
           remain the responsibility of the relevant provider.
         </section>

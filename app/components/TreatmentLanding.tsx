@@ -47,7 +47,7 @@ export default function TreatmentLanding({
   processSteps,
   faq,
   ctaTitle = "Start with a free introduction",
-  ctaText = "Tell us what you are considering. With your permission, we introduce you to our authorised Turkish medical tourism partner, who coordinates consultations with independent clinicians.",
+  ctaText = "Tell us what you are considering. With your permission, we introduce you to our Turkish medical tourism partner, who coordinates consultations with independent clinicians.",
   primaryCtaHref = "/#form",
   primaryCtaLabel = "Request a free introduction",
   secondaryCtaHref,
@@ -83,7 +83,7 @@ export default function TreatmentLanding({
           : null;
 
   const illustration = heroImage || (fallbackIllustration
-    ? { ...fallbackIllustration, caption: `Illustrative stock image, not a partner clinic. Photo: ${fallbackIllustration.credit} / Unsplash.` }
+    ? { ...fallbackIllustration, caption: fallbackIllustration.src.startsWith("/") ? "Illustrative consultation image, not an actual patient, clinic or treatment outcome." : `Illustrative stock image, not a partner clinic. Photo: ${fallbackIllustration.credit} / Unsplash.` }
     : null);
 
   function openChat() {
@@ -109,9 +109,10 @@ export default function TreatmentLanding({
           </p>
 
           <div className="mt-7 max-w-3xl rounded-2xl border border-emerald-100 bg-emerald-50/70 px-5 py-4 text-sm leading-6 text-emerald-950">
-            <strong>Considering treatment in Turkey?</strong> Share a free initial enquiry. We introduce you to our independent, authorised medical tourism partner in Istanbul, which coordinates medical appointments. Optional flights, accommodation and airport transfers can be separately arranged by the partner. Clinical suitability and treatment decisions remain with qualified healthcare professionals. Our introduction service is free to patients. We receive a referral commission from our authorised Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
+            <strong>Considering treatment in Turkey?</strong> For adults aged 18 and over. Share a free initial enquiry. We introduce you to our medical tourism partner in Istanbul, which coordinates medical appointments. Optional flights, accommodation and airport transfers can be separately arranged by the partner. Clinical suitability and treatment decisions remain with treating healthcare professionals. Our introduction service is free to patients. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
           </div>
 
+          <p className="mt-4 max-w-3xl text-sm leading-6 text-neutral-700">Medical treatment and surgery can carry risks. Discuss suitability, alternatives, potential complications, recovery and aftercare with your treating clinician before deciding. CareBridge does not assess suitability or guarantee outcomes.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href={primaryCtaHref}
@@ -284,7 +285,7 @@ export default function TreatmentLanding({
 
       <section className="mx-auto max-w-6xl px-6 pb-12 md:px-10">
         <div className="rounded-[28px] border border-neutral-200 bg-white p-7 md:p-9">
-          <h2 className="text-2xl font-semibold tracking-[-0.02em]">Connect with our authorised Istanbul partner</h2>
+          <h2 className="text-2xl font-semibold tracking-[-0.02em]">Connect with our Istanbul partner</h2>
           <p className="mt-3 max-w-3xl text-base leading-7 text-neutral-700">Before choosing a provider, review credentials, treatment risks, follow-up care and what is included in a written quote.</p>
           <div className="mt-5 flex flex-wrap gap-5 text-sm">
             <Link href="/blog/how-to-choose-a-clinic-in-turkey" className="font-medium underline underline-offset-4">How to choose a clinic</Link>
@@ -321,7 +322,7 @@ export default function TreatmentLanding({
         >
           {primaryCtaLabel}
         </Link>
-        <p className="mt-1 text-center text-[11px] leading-4 text-neutral-600">No obligation · Independent referral service, not medical advice</p>
+        <p className="mt-1 text-center text-[11px] leading-4 text-neutral-600">No obligation · Adults 18+ · Commercial referral service, not medical advice</p>
       </div>
       <div aria-hidden="true" className="h-24 md:hidden" />
     </main>

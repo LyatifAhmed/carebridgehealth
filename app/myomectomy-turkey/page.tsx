@@ -29,7 +29,7 @@ export default function MyomectomyTurkeyPage() {
       processSteps={[
         "You share your situation, diagnosis if known, symptoms, and treatment goals.",
         "We help clarify what information providers may need for an initial review.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       faq={[
         {

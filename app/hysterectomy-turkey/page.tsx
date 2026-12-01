@@ -29,7 +29,7 @@ export default function HysterectomyTurkeyPage() {
       processSteps={[
         "You share your situation, concerns, and treatment goals.",
         "We help clarify the information providers typically require for review.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       extraLinks={[
         { linkText: "Read about myomectomy as a possible alternative in selected cases", href: "/myomectomy-turkey" },

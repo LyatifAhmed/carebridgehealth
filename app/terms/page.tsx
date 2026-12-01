@@ -34,7 +34,7 @@ export default function TermsPage() {
           <p>
             These Terms & Conditions (“Terms”) govern your use of the CareBridge
             Health website and services. By using our website or submitting a
-            consultation request, you agree to these Terms.
+            consultation request, you agree to these Terms. Our introduction service is for adults aged 18 and over. We receive referral commissions from the Turkish medical tourism partner when referred patients purchase services.
           </p>
 
           {/* 1 */}
@@ -61,7 +61,7 @@ export default function TermsPage() {
             </p>
 
             <p className="mt-2">
-              Our activities are limited to marketing, introductions and referrals. We provide free introductions to our independent authorised Turkish medical tourism partner. Only that partner arranges doctor appointments, treatment and optional travel services; clinical assessment, treatment and aftercare are delivered by independent licensed clinicians. CareBridge does not employ treating doctors, book appointments, organise treatment or travel, sell packages, or enter into treatment or travel contracts on behalf of patients.
+              Our activities are limited to marketing, introductions and referrals. We provide free introductions to our Turkish medical tourism partner. Only that partner arranges doctor appointments, treatment and optional travel services; clinical assessment, treatment and aftercare are delivered by treating clinicians. CareBridge does not employ treating doctors, book appointments, organise treatment or travel, sell packages, or enter into treatment or travel contracts on behalf of patients.
             </p>
 
             <p className="mt-2">
@@ -169,11 +169,11 @@ export default function TermsPage() {
             <h2 className="font-medium text-slate-900">8. Payments</h2>
 
             <p className="mt-2">
-              CareBridge Health does not collect patient payments for medical treatment or travel. Our introduction service is free to patients. We receive a referral commission from our authorised Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
+              CareBridge Health does not collect patient payments for medical treatment or travel. Our introduction service is free to patients. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
             </p>
 
             <p className="mt-2">
-              Patients contract with and pay the relevant independent Turkish partner or healthcare provider directly, as specified in their agreements. Nothing in these Terms excludes liability or consumer rights that cannot lawfully be excluded.
+              Patients contract with and pay the relevant Turkish partner or healthcare provider directly, as specified in their agreements. Nothing in these Terms excludes liability or consumer rights that cannot lawfully be excluded.
             </p>
           </div>
 

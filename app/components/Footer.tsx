@@ -116,7 +116,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 rounded-[24px] border border-slate-200 bg-white/80 p-5 text-sm leading-6 text-slate-600">
-          CareBridge Health is limited to marketing, introductions and referrals. We do not arrange doctor appointments, treatment or travel. These arrangements are made solely by our independent Turkish medical tourism partner; licensed clinicians provide treatment and aftercare. Our introduction service is free to patients. We receive a referral commission from our authorised Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments. We are not a
+          CareBridge Health is limited to marketing, introductions and referrals. We do not arrange doctor appointments, treatment or travel. These arrangements are made solely by our Turkish medical tourism partner; treating clinicians provide treatment and aftercare. Our introduction service is free to adults aged 18 and over. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments. We are not a
           clinic or medical provider, and we do not provide medical advice,
           diagnosis, or treatment. Any clinical assessment, treatment planning,
           and medical services are provided by independent third-party medical
@@ -127,7 +127,7 @@ export default function Footer() {
           <div className="space-y-1">
             <p>© {new Date().getFullYear()} CareBridge Health</p>
             <p className="text-xs text-slate-400">
-              Independent introduction service. Not a medical provider.
+              Commercial referral service · Adults 18+ · Not a medical provider.
             </p>
           </div>
 

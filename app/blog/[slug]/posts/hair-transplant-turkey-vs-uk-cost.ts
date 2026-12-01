@@ -9,7 +9,7 @@ export const hairTransplantTurkeyVsUkCost: BlogPost = {
       {
         type: "paragraph",
         content:
-          "Hair transplant cost is one of the first things UK patients compare when researching Turkey. The headline difference can look attractive, but a careful comparison should include more than the price shown on a clinic website.",
+          "Hair transplant cost is one factor UK patients may compare. A careful comparison should use current written quotes for equivalent procedures and include more than the headline price.",
       },
       {
         type: "paragraph",
@@ -18,7 +18,7 @@ export const hairTransplantTurkeyVsUkCost: BlogPost = {
       },
       {
         type: "heading",
-        content: "Why Turkey often appears cheaper than the UK",
+        content: "How to compare UK and Turkey hair transplant quotes",
       },
       {
         type: "paragraph",

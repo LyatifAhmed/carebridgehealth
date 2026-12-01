@@ -14,7 +14,7 @@ const starterMessages: ChatMessage[] = [
   {
     role: "assistant",
     content:
-      "Hello — I’m the CareBridge Health assistant. I can help with referral process, treatment categories, destinations, and the best next step before you submit an introduction request.",
+      "Hello — I’m the CareBridge Health assistant. Our introductions are free for adults aged 18 and over; we receive commissions from our Turkish partner when referred patients purchase services. I can explain our referral process, not give medical advice.",
   },
 ];
 

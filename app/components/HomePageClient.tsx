@@ -24,6 +24,7 @@ type ConsultationForm = {
   location: string;
   timeframe: string;
   note: string;
+  adultConfirmed: boolean;
   consentDataProcessing: boolean;
   consentDisclaimer: boolean;
 };
@@ -37,13 +38,14 @@ const initialState: ConsultationForm = {
   location: "",
   timeframe: "",
   note: "",
+  adultConfirmed: false,
   consentDataProcessing: false,
   consentDisclaimer: false,
 };
 
 const trustItems = [
   "UK-based, international support",
-  "Independent, not a clinic",
+  "Referral service, not a clinic",
   "Established local medical network",
   "Patient privacy first",
 ];
@@ -59,28 +61,28 @@ const treatmentCards = [
   {
     title: "Dental treatment",
     desc: "Implants, veneers, crowns, Hollywood Smile and broader restorative treatment planning.",
-    img: "/dental.avif",
+    img: "/carebridge-dental-consultation.png",
     href: "/dental-treatment-turkey",
     tag: "Dental",
   },
   {
     title: "Hair transplant",
-    desc: "FUE and natural-result focused hair restoration planning for patients researching Turkey.",
-    img: "/hair.avif",
+    desc: "Information about FUE hair transplant planning, suitability, risks and aftercare.",
+    img: "/hair-transplant-turkey-consultation.webp",
     href: "/hair-transplant-turkey",
     tag: "Hair",
   },
   {
     title: "Cosmetic surgery",
     desc: "Selected aesthetic procedures approached with privacy, structure and pre-treatment clarity.",
-    img: "/cosmetic.avif",
+    img: "/breast-lift-turkey-consultation.webp",
     href: "/cosmetic-surgery-turkey",
     tag: "Aesthetic",
   },
   {
     title: "Weight loss surgery",
     desc: "Selected bariatric pathways with careful suitability, planning and destination guidance.",
-    img: "/bariatric.avif",
+    img: "/hero-medical.avif",
     href: "/weight-loss-surgery-turkey",
     tag: "Bariatric",
   },
@@ -261,7 +263,7 @@ export default function HomePageClient() {
                 Your connection to medical professionals in Turkey
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-700">
-                Finding a clinic online is easy. Knowing who to contact can be harder. We introduce international patients to our independent, authorised medical tourism partner in Istanbul. Our partner coordinates doctor consultations and, if requested, optional travel services. Our introduction is free, with no obligation.
+                Finding a clinic online is easy. Knowing who to contact can be harder. We introduce international patients to our medical tourism partner in Istanbul. Our partner coordinates doctor consultations and, if requested, optional travel services. Our introduction is free, with no obligation. We earn a referral commission from our Turkish medical tourism partner if referred patients purchase services.
               </p>
 
               <div className="mt-5 rounded-r-2xl border-l-[3px] border-teal-600 bg-[#f1faf7] px-5 py-3 dark:bg-[#173c3b]">
@@ -284,8 +286,8 @@ export default function HomePageClient() {
                   How it works
                 </a>
               </div>
-              <p className="mt-3 max-w-lg text-xs leading-5 text-slate-500">
-                CareBridge provides marketing, introductions and referrals only. Our independent Turkish partner alone arranges appointments, treatment and optional travel. Licensed clinicians provide medical advice and treatment.
+              <p className="mt-4 max-w-xl rounded-2xl border border-teal-200 bg-white/80 px-4 py-3 text-sm leading-6 text-slate-700">
+                CareBridge provides marketing, introductions and referrals only. Our introduction is free to you; we earn referral commissions from our Turkish medical tourism partner, based on the services purchased by referred patients. The partner alone arranges appointments, treatment and optional travel. Treating clinicians provide medical advice and care. For adults aged 18 and over.
               </p>
             </div>
 
@@ -312,7 +314,7 @@ export default function HomePageClient() {
           <div className="mt-12 grid gap-4 sm:grid-cols-3 lg:mt-16">
             {[
               { title: "Start for free", desc: "Tell us what treatment you’re interested in. There’s no charge to send an enquiry or receive an introduction." },
-              { title: "We introduce you", desc: "We aim to reply within 24 hours and, with your permission, introduce you to our authorised Turkish partner." },
+              { title: "We introduce you", desc: "We aim to reply within 24 hours and, with your permission, introduce you to our Turkish partner." },
               { title: "You decide", desc: "Ask questions, consider the options and only go ahead if you feel ready." },
             ].map((item) => (
               <ScrollReveal key={item.title} className="h-full">
@@ -454,6 +456,7 @@ export default function HomePageClient() {
                 <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-800 backdrop-blur">
                   {item.tag}
                 </div>
+                <span className="absolute bottom-3 right-3 rounded bg-white/90 px-2 py-1 text-xs text-slate-700">{item.tag === "Hair" || item.tag === "Aesthetic" ? "AI-generated illustration" : "Illustrative image"}</span>
               </div>
 
               <div className="p-6">
@@ -596,7 +599,7 @@ export default function HomePageClient() {
                 A personal connection, not an anonymous clinic search.
               </h2>
               <p className="mt-5 max-w-xl text-base leading-8 text-white/85">
-                Rather than leaving you to search through advertisements and social media, we introduce you to our authorised Turkish medical tourism partner, who coordinates access to its healthcare network. You can ask about the clinician’s credentials, who will perform your procedure, costs and aftercare before deciding.
+                Rather than leaving you to search through advertisements and social media, we introduce you to our Turkish medical tourism partner, who coordinates access to its healthcare network. You can ask about the clinician’s credentials, who will perform your procedure, costs and aftercare before deciding.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="#form" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-50">
@@ -606,7 +609,7 @@ export default function HomePageClient() {
                   Understand the process
                 </a>
               </div>
-              <p className="mt-5 text-xs text-white/65">Illustrative image. CareBridge does not provide medical treatment.</p>
+              <p className="mt-5 text-xs text-white/65">Illustrative image, not a partner clinic, real patient or treatment outcome. CareBridge does not provide medical treatment.</p>
             </div>
           </div>
         </div>
@@ -628,7 +631,7 @@ export default function HomePageClient() {
               Explore treatment in Istanbul
             </h2>
             <p className="mt-5 text-base leading-8 text-slate-600">
-              Our current patient referrals focus on Istanbul, through our independent Turkish partner’s network of providers across selected treatment pathways.
+              Our current patient referrals focus on Istanbul, through our Turkish partner’s network of providers across selected treatment pathways.
             </p>
           </div>
 
@@ -650,12 +653,13 @@ export default function HomePageClient() {
               <div className="relative h-[280px] overflow-hidden md:h-[340px]">
                 <Image
                   src={item.image}
-                  alt={item.title}
+                  alt={`Illustrative view of ${item.title}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent" />
+                <span className="absolute top-3 right-3 rounded bg-white/95 px-2 py-1 text-xs text-slate-700">Illustrative image</span>
                 <div className="absolute bottom-6 left-6 right-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/65">
                     {item.subtitle}
@@ -690,6 +694,7 @@ export default function HomePageClient() {
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
+            <span className="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-1 text-xs text-slate-700">Illustrative image, not a treatment result</span>
           </div>
 
           <div className="max-w-xl">
@@ -703,7 +708,7 @@ export default function HomePageClient() {
 
             <p className="mt-6 text-base leading-8 text-slate-600">
               For patients seeking a more private, carefully handled experience,
-              we can introduce you to our authorised Turkish partner for selected women’s health enquiries.
+              we can introduce you to our Turkish partner for selected women’s health enquiries.
             </p>
 
             <div className="mt-8 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
@@ -936,6 +941,8 @@ export default function HomePageClient() {
               <p className="rounded-xl bg-[#f5faf8] px-3 py-3 text-xs leading-5 text-slate-600">Please do not include medical records, test results, diagnoses or other sensitive medical details here. Share those directly with your healthcare professional.</p>
 
               <div className="space-y-4 rounded-[24px] border border-[#dbe9e3] bg-[#f3faf7] p-5">
+                <p className="text-sm leading-6 text-slate-700">Free introduction. CareBridge receives referral commissions from its Turkish medical tourism partner when referred patients purchase services. We do not collect patient payments.</p>
+                <label className="flex items-start gap-3 text-sm leading-6 text-slate-600"><input type="checkbox" required checked={form.adultConfirmed} onChange={(e) => updateField("adultConfirmed", e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#076b68]" /><span>I confirm that I am 18 or over.</span></label>
                 <label className="flex items-start gap-3 text-sm leading-6 text-slate-600">
                   <input
                     type="checkbox"
@@ -950,7 +957,7 @@ export default function HomePageClient() {
                     I explicitly consent to CareBridge Health using my enquiry
                     details (which may reveal my treatment interest) to respond
                     and, where appropriate, sharing necessary details with an
-                    authorised independent medical tourism partner in
+                    medical tourism partner in
                     Turkey for an introduction. I understand I should
                     share detailed medical information directly with my doctor.
                   </span>
@@ -967,7 +974,7 @@ export default function HomePageClient() {
                     required
                   />
                   <span>
-                    I understand CareBridge Health provides marketing, introductions and referrals only. It does not arrange appointments, treatment or travel. Its independent Turkish partner handles these arrangements and licensed clinicians provide medical care.
+                    I understand CareBridge Health provides marketing, introductions and referrals only. It does not arrange appointments, treatment or travel. Its Turkish partner handles these arrangements and treating clinicians provide medical care.
                   </span>
                 </label>
               </div>
@@ -1012,7 +1019,7 @@ export default function HomePageClient() {
 
       <section className="mx-auto max-w-5xl px-6 py-14 text-sm leading-7 text-slate-500">
         CareBridge Health is not a clinic or medical provider. We act as an
-        independent introduction service referring patients to our authorised Turkish medical tourism partner. The partner coordinates appointments and optional travel; independent clinicians are responsible for clinical decisions, treatment and aftercare. Our introduction service is free to patients. We receive a referral commission from our authorised Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
+        introduction service referring patients to our Turkish medical tourism partner. The partner coordinates appointments and optional travel; treating clinicians are responsible for clinical decisions, treatment and aftercare. Our introduction service is free to patients. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
       </section>
     </main>
   );

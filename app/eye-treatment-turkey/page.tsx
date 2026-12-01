@@ -23,13 +23,13 @@ export default function EyeTreatmentTurkeyPage() {
       ]}
       whyTurkey={[
         "Turkey has a strong private healthcare sector with broad patient interest.",
-        "Some patients seek shorter access times or better value than at home.",
+        "Ask providers about appointment availability, costs, clinical suitability and follow-up.",
         "The treatment pathway can still vary a lot depending on condition and complexity.",
       ]}
       processSteps={[
         "You tell us what type of eye treatment you are considering and any relevant context.",
         "We help clarify what questions and planning points matter before you move ahead.",
-        "With your permission, we introduce you to our independent Turkish medical tourism partner, which handles appointments and treatment coordination.",
+        "With your permission, we introduce you to our Turkish medical tourism partner, which handles appointments and treatment coordination.",
       ]}
       faq={[
         {
