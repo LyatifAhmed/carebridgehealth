@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import PartnerApplicationClient from "./PartnerApplicationClient";
 
 export const metadata: Metadata = {
@@ -11,5 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default function PartnerApplicationPage() {
+  if (process.env.PARTNER_APPLICATIONS_ENABLED !== "true") redirect("/contact");
   return <PartnerApplicationClient />;
 }
