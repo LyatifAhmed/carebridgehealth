@@ -119,6 +119,9 @@ function buildApplicantHtml(data: {
 }
 
 export async function POST(req: NextRequest) {
+  if (process.env.PARTNER_APPLICATIONS_ENABLED !== "true") {
+    return NextResponse.json({ error: "Partner applications are temporarily closed." }, { status: 403 });
+  }
   try {
     const body = await req.json();
 
