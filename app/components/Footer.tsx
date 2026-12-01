@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-slate-200/80 bg-[linear-gradient(180deg,#ffffff_0%,#f8f6f2_100%)]">
       <div className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid gap-12 md:grid-cols-4">
+        <div className="grid gap-12 md:grid-cols-3">
           <div>
             <h3 className="text-lg font-semibold tracking-tight text-slate-900">
               CareBridge Health
@@ -113,27 +113,6 @@ export default function Footer() {
             </p>
           </div>
 
-          <div>
-            <h4 className="text-sm font-medium text-slate-900">Work with us</h4>
-
-            <p className="mt-5 text-sm leading-6 text-slate-600">
-              We welcome enquiries from authorised medical tourism companies.
-            </p>
-
-            <p className="mt-3 text-sm text-slate-500">
-              Clinics and doctors may submit their credentials for consideration by
-              our independent Turkish medical tourism partner.
-            </p>
-
-            <div className="mt-6">
-              <Link
-                href="/partner-application"
-                className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-sm"
-              >
-                Submit a partner enquiry
-              </Link>
-            </div>
-          </div>
         </div>
 
         <div className="mt-16 rounded-[24px] border border-slate-200 bg-white/80 p-5 text-sm leading-6 text-slate-600">
