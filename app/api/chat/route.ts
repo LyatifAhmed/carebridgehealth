@@ -11,6 +11,11 @@ type ChatMessage = {
 };
 
 const MAX_USER_MESSAGES = 5;
+const PARTNER_CLOSED_REPLY = "Thank you for your interest. We are not currently accepting new partnership applications. If a suitable opportunity arises, we will contact existing applicants directly. There is no need to apply again.";
+
+function isPartnerEnquiry(value: string) {
+  return /partnership|partner application|partner enquiry|become (?:a |your )?partner|work with (?:you|carebridge)|collaborat|join (?:your|the) network|refer patients to (?:us|our clinic)/i.test(value);
+}
 
 const faqReplies: Record<string, string> = {
   travel: "Our local medical tourism partner in Istanbul can arrange optional flight tickets, accommodation and airport transfers on request, subject to availability and a separate quote. You can also book independently.",
@@ -47,7 +52,7 @@ function trySmartFaqMatch(value: string) {
   if (faqReplies[text]) return faqReplies[text];
 
   if (text.includes("antalya")) return faqReplies.antalya;
-  if (/appoint|book|schedule|arrange|organis|organiz|partner application|licen[cs]e/.test(text)) return faqReplies.process;
+  if (/appoint|book|schedule|arrange|organis|organiz|licen[cs]e/.test(text)) return faqReplies.process;
   if (/flight|hotel|accommodation|transfer|airport|travel package/.test(text)) return faqReplies.travel;
   if (/verify|verification|network|directly|credentials|why carebridge/.test(text)) return faqReplies.network;
   if (text.includes("how") && text.includes("work")) return faqReplies.process;
@@ -80,6 +85,10 @@ export async function POST(req: NextRequest) {
     }
 
     const userMessages = messages.filter((m) => m.role === "user");
+
+    if (isPartnerEnquiry(userMessages[userMessages.length - 1]?.content ?? "")) {
+      return NextResponse.json({ reply: PARTNER_CLOSED_REPLY, usedFaq: true });
+    }
 
     if (userMessages.length > MAX_USER_MESSAGES) {
       return NextResponse.json({
@@ -116,7 +125,7 @@ Brand positioning:
 
 What the business does:
 - activity is strictly limited to marketing, introductions and referrals. Never offer to arrange or book appointments, treatment, travel, quotes or clinical assessment on behalf of patients.
-- clinical applicants are referred for evaluation by the independent Turkish medical tourism partner; CareBridge does not appoint doctors or clinics.
+- New partnership applications are temporarily closed. Do not invite clinics, doctors or companies to apply, submit credentials, use the patient enquiry form, or contact the Turkish partner for partnership purposes. Existing applicants need not apply again; CareBridge will contact them directly if a suitable opportunity arises. CareBridge does not appoint doctors or clinics.
 - helps international patients think more clearly about treatment in Turkey
 - currently offers introductions to the independent partner in Istanbul only; Antalya is temporarily unavailable
 - helps patients understand likely next steps before submitting an enquiry
@@ -136,7 +145,7 @@ How to respond:
 - keep answers helpful but concise
 - usually 45 to 110 words
 - answer the question first
-- then gently guide toward the consultation form when appropriate
+- then gently guide patients toward the consultation form when appropriate; never direct partnership enquiries to the patient form
 - do not overuse exclamation marks
 - do not sound like customer support boilerplate
 - do not say "I am just an AI"
