@@ -119,12 +119,12 @@ export default function TreatmentInIstanbulPage() {
               </div>
 
               <div className="mt-10 flex flex-wrap gap-4">
-                <a
+                <Link
                   href="/#form"
                   className="inline-flex items-center rounded-full bg-white px-7 py-4 text-sm font-medium text-slate-950 transition hover:-translate-y-0.5 hover:opacity-95"
                 >
                   Request a free introduction
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -274,12 +274,12 @@ export default function TreatmentInIstanbulPage() {
             </div>
 
             <div className="mt-9 flex flex-wrap gap-4">
-              <a
+              <Link
                 href="/#form"
                 className="inline-flex rounded-full bg-slate-950 px-7 py-4 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:opacity-95"
               >
                 Start your enquiry
-              </a>
+              </Link>
 
               <Link
                 href="/"

@@ -27,14 +27,13 @@ export default function TermsPage() {
         </h1>
 
         <p className="mt-6 text-sm text-slate-500">
-          Last updated: 25 November 2026
+          Last updated: 3 December 2026
         </p>
 
         <div className="mt-10 space-y-8 text-sm leading-7 text-slate-600">
           <p>
             These Terms & Conditions (“Terms”) govern your use of the CareBridge
-            Health website and services. By using our website or submitting a
-            consultation request, you agree to these Terms. Our introduction service is for adults aged 18 and over. We receive referral commissions from the Turkish medical tourism partner when referred patients purchase services.
+            Health website and services. These terms do not constitute consent to processing personal or health information. Our introduction service is for adults aged 18 and over. We receive referral commissions from the Turkish medical tourism partner when referred patients purchase services.
           </p>
 
           {/* 1 */}
@@ -61,7 +60,7 @@ export default function TermsPage() {
             </p>
 
             <p className="mt-2">
-              Our activities are limited to marketing, introductions and referrals. We provide free introductions to our Turkish medical tourism partner. Only that partner arranges doctor appointments, treatment and optional travel services; clinical assessment, treatment and aftercare are delivered by treating clinicians. CareBridge does not employ treating doctors, book appointments, organise treatment or travel, sell packages, or enter into treatment or travel contracts on behalf of patients.
+              Our activities are limited to marketing, introductions and referrals. Our intended model is free introductions to our Turkish medical tourism partner. Currently we only provide general information and assess demand; referrals and transfer of patient information to Turkey are paused. Only that partner arranges doctor appointments, treatment and optional travel services; clinical assessment, treatment and aftercare are delivered by treating clinicians. CareBridge does not employ treating doctors, book appointments, organise treatment or travel, sell packages, or enter into treatment or travel contracts on behalf of patients.
             </p>
 
             <p className="mt-2">

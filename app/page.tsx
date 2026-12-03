@@ -1,3 +1,4 @@
+import { enquiryStorageReady } from "./lib/enquiry-storage";
 import type { Metadata } from "next";
 import HomePageClient from "./components/HomePageClient";
 
@@ -74,7 +75,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HomePageClient />
+      <HomePageClient enquiriesEnabled={enquiryStorageReady()} />
     </>
   );
 }

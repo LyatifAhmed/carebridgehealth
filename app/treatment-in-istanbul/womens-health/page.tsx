@@ -146,7 +146,7 @@ export default function WomensHealthIstanbulPage() {
                 We’ll introduce you to our Turkish medical tourism partner, which coordinates consultations with independent specialists. You decide whether to proceed. For adults aged 18 and over. Our introduction is free and CareBridge receives referral commissions from its Turkish partner when referred patients purchase services.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="/#form" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#075f63] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-950/10 transition hover:bg-[#064c50]">Start a free enquiry</a>
+                <Link href="/#form" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#075f63] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-950/10 transition hover:bg-[#064c50]">Start a free enquiry</Link>
                 <Link href="/how-treatment-in-turkey-works" className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 transition hover:border-teal-500">How it works</Link>
               </div>
               <p className="mt-5 max-w-xl text-xs leading-6 text-slate-500">
@@ -406,12 +406,12 @@ export default function WomensHealthIstanbulPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
-                <a
+                <Link
                   href="/#form"
                   className="inline-flex rounded-full bg-slate-950 px-7 py-4 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:opacity-95"
                 >
                   Request a free introduction
-                </a>
+                </Link>
 
                 <Link
                   href="/treatment-in-istanbul"

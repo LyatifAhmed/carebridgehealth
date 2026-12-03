@@ -26,7 +26,7 @@ export default function MedicalPartnerSection() {
             <h3 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">A separate medical tourism company</h3>
             <p className="mt-2 text-base font-medium text-slate-700">Provider identity and credentials</p>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-600">
-              The partner coordinates appointments within its network. CareBridge does not appoint or verify treating clinicians. Patients should request the treating clinician's identity, credentials and provider details from the partner before proceeding. Clinical assessment, suitability, procedures and aftercare are the responsibility of the healthcare provider.
+              The partner coordinates appointments within its network. CareBridge does not appoint or verify treating clinicians. Patients should request the treating clinician’s identity, credentials and provider details from the partner before proceeding. Clinical assessment, suitability, procedures and aftercare are the responsibility of the healthcare provider.
             </p>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
               CareBridge is a marketing, introduction and referral business, not a clinic or an independent credential verification service. Patients should check the treating provider’s credentials and authorisations before committing. Our introduction service is free to patients. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.

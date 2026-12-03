@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
-import ContactForm from "./ContactForm";
+
 
 const treatmentLinks = [
   {
@@ -58,8 +58,10 @@ export default function Navbar() {
   useEffect(() => {
     const saved = window.localStorage.getItem("carebridge-theme");
     const nextDark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    setDarkMode(nextDark);
+    // Initialise from browser-only preference after mount.
+    const timer = window.setTimeout(() => setDarkMode(nextDark), 0);
     document.documentElement.classList.toggle("dark", nextDark);
+    return () => window.clearTimeout(timer);
   }, []);
 
   function toggleTheme() {
@@ -92,9 +94,9 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!mobileMenuOpen) {
-      setMobileTreatmentsOpen(false);
       document.body.style.overflow = "";
-      return;
+      const timer = window.setTimeout(() => setMobileTreatmentsOpen(false), 0);
+      return () => window.clearTimeout(timer);
     }
 
     const original = document.body.style.overflow;
@@ -268,13 +270,13 @@ export default function Navbar() {
             <button type="button" onClick={toggleTheme} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} title={darkMode ? "Light mode" : "Dark mode"} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/70 text-slate-700 transition hover:border-teal-300 hover:text-teal-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
               {darkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
             </button>
-            <a
+            <Link
               href="/#form"
               onClick={closeDesktopDropdown}
               className={`rounded-xl px-4 py-2 text-sm font-medium transition-all duration-300 ${quoteButtonClasses}`}
             >
               Start enquiry
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -386,8 +388,8 @@ export default function Navbar() {
             <p className="pr-12 text-xs font-semibold uppercase tracking-[0.18em] text-teal-800">CareBridge Health</p>
             <h2 id="contact-dialog-title" className="mt-2 pr-12 text-2xl font-semibold tracking-tight">Just have a question?</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">You don’t need to make a treatment enquiry to get in touch. Send us a general question, privacy request or feedback. Please don’t include medical records or sensitive health information.</p>
-            <ContactForm />
-            <p className="mt-3 text-center text-xs text-slate-500">Considering treatment instead? <a href="/#form" onClick={() => setContactOpen(false)} className="font-semibold text-teal-800 underline underline-offset-2">Start a free enquiry</a></p>
+            <Link href="/contact" onClick={() => setContactOpen(false)} className="mt-4 block underline">Contact and privacy requests</Link>
+            <p className="mt-3 text-center text-xs text-slate-500">Considering treatment instead? <Link href="/#form" onClick={() => setContactOpen(false)} className="font-semibold text-teal-800 underline underline-offset-2">Start a free enquiry</Link></p>
           </div>
         </div>
       )}

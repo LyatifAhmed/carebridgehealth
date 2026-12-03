@@ -108,6 +108,7 @@ export default function RootLayout({
 
         <Navbar />
         <main className="flex-1">{children}</main>
+        <aside role="status" className="fixed bottom-3 left-3 z-40 max-w-[calc(100vw-12rem)] rounded-xl border border-teal-200 bg-white px-3 py-2 text-xs text-slate-700 shadow-md">Referrals paused · No patient details sent to Turkish partners.</aside>
         <Footer />
         <ChatAssistant />
       </body>

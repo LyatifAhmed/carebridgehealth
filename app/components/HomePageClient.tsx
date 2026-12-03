@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FormEvent, useEffect, useRef, useState } from "react";
-import { recordCareBridgeEvent } from "./AnalyticsConsent";
+import { FormEvent, useState } from "react";
+import { CONSENT_TEXT, CONSENT_VERSION, TREATMENTS } from "../lib/consent";
 import InsightsPreview from "./InsightsPreview";
 import FounderSection from "./FounderSection";
 import MedicalPartnerSection from "./MedicalPartnerSection";
@@ -18,12 +18,7 @@ import { MapPin, Clock, ShieldCheck, ArrowRight, Sparkles, LockKeyhole } from "l
 type ConsultationForm = {
   fullName: string;
   email: string;
-  whatsapp: string;
   treatment: string;
-  treatmentCity: string;
-  location: string;
-  timeframe: string;
-  note: string;
   adultConfirmed: boolean;
   consentDataProcessing: boolean;
   consentDisclaimer: boolean;
@@ -32,12 +27,7 @@ type ConsultationForm = {
 const initialState: ConsultationForm = {
   fullName: "",
   email: "",
-  whatsapp: "",
   treatment: "",
-  treatmentCity: "",
-  location: "",
-  timeframe: "",
-  note: "",
   adultConfirmed: false,
   consentDataProcessing: false,
   consentDisclaimer: false,
@@ -191,26 +181,11 @@ const premiumServiceCards = [
   },
 ];
 
-export default function HomePageClient() {
+export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled: boolean }) {
   const [form, setForm] = useState<ConsultationForm>(initialState);
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const formObserved = useRef(false);
-  const formStarted = useRef(false);
-
-  useEffect(() => {
-    const node = document.getElementById("form");
-    if (!node || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !formObserved.current) {
-        formObserved.current = true;
-        recordCareBridgeEvent("consultation_form_viewed");
-        observer.disconnect();
-      }
-    }, { threshold: 0.15 });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const [reference, setReference] = useState("");
 
   function updateField<K extends keyof ConsultationForm>(
     key: K,
@@ -221,6 +196,7 @@ export default function HomePageClient() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!form.consentDataProcessing || !form.adultConfirmed || !form.consentDisclaimer) return;
     setSending(true);
     setSubmitted(false);
 
@@ -228,20 +204,19 @@ export default function HomePageClient() {
       const res = await fetch("/api/consultation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, consentVersion: CONSENT_VERSION }),
       });
 
       if (!res.ok) {
         throw new Error("Failed to send consultation request.");
       }
 
+      const result = await res.json();
+      setReference(result.leadId);
       setSubmitted(true);
-      recordCareBridgeEvent("consultation_form_submitted");
       setForm(initialState);
-      formStarted.current = false;
-    } catch (error) {
-      console.error(error);
-      alert("Something went wrong while sending your request.");
+    } catch {
+      alert("Enquiries may be temporarily paused. Please try again later.");
     } finally {
       setSending(false);
     }
@@ -263,7 +238,7 @@ export default function HomePageClient() {
                 Your connection to medical professionals in Turkey
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-700">
-                Finding a clinic online is easy. Knowing who to contact can be harder. We introduce international patients to our medical tourism partner in Istanbul. Our partner coordinates doctor consultations and, if requested, optional travel services. Our introduction is free, with no obligation. We earn a referral commission from our Turkish medical tourism partner if referred patients purchase services.
+                Finding a clinic online is easy. Knowing who to contact can be harder. Our intended model is to introduce international patients to our medical tourism partner in Istanbul. Patient referrals are currently paused. Our partner coordinates doctor consultations and, if requested, optional travel services. Our introduction is free, with no obligation. We earn a referral commission from our Turkish medical tourism partner if referred patients purchase services.
               </p>
 
               <div className="mt-5 rounded-r-2xl border-l-[3px] border-teal-600 bg-[#f1faf7] px-5 py-3 dark:bg-[#173c3b]">
@@ -369,7 +344,7 @@ export default function HomePageClient() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-800">Your privacy matters</p>
             <h2 id="privacy-trust-title" className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-slate-950 md:text-4xl">Your medical information belongs between you and your doctor.</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">You don't need to send us medical records, test results or your medical history to get started. Share those directly with your healthcare professional if needed. CareBridge uses your enquiry details to respond and help arrange an introduction, with your permission.</p>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">You don’t need to send us medical records, test results or your medical history to get started. Share those directly with your healthcare professional if needed. CareBridge uses your enquiry details only to assess demand and respond; referrals are paused.</p>
             <Link href="/privacy-policy" className="mt-5 inline-flex text-sm font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950">How we protect your information</Link>
           </div>
           <div className="grid gap-3">
@@ -816,7 +791,7 @@ export default function HomePageClient() {
             </h2>
 
             <p className="mt-5 max-w-lg text-base leading-8 text-slate-600">
-              Choose a treatment and leave your contact details. We’ll aim to get back to you within 24 hours and explain what happens next. Our enquiry and introduction service is free, with no obligation to book treatment.
+              Choose a treatment and leave your contact details. This is a demand enquiry only; your information will not be sent to any Turkish partner.
             </p>
 
             <div className="mt-8 grid gap-3 text-sm text-slate-700">
@@ -824,8 +799,7 @@ export default function HomePageClient() {
                 "Free to enquire — no obligation",
                 "Private and discreet",
                 "UK-based referral",
-                "Introduction to our Istanbul partner",
-                "We aim to reply within 24 hours",
+                "No transfer to Turkish partners",
               ].map((item) => (
                 <div
                   key={item}
@@ -838,12 +812,7 @@ export default function HomePageClient() {
           </div>
 
           <div className="rounded-[32px] border border-[#dce8e3] bg-white/95 p-6 text-slate-950 shadow-[0_22px_65px_rgba(15,74,66,0.09)] md:p-8">
-            <form onSubmit={handleSubmit} data-clarity-mask="true" onChangeCapture={() => {
-              if (!formStarted.current) {
-                formStarted.current = true;
-                recordCareBridgeEvent("consultation_form_started");
-              }
-            }} className="space-y-4">
+            {!enquiriesEnabled ? <p role="status" className="rounded-xl bg-teal-50 p-5 text-sm">Patient enquiries are temporarily paused while we complete privacy and data storage checks. You can still explore our information pages. No patient data is collected through this form.</p> : <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 md:grid-cols-2">
                 <input
                   value={form.fullName}
@@ -863,14 +832,7 @@ export default function HomePageClient() {
                 />
               </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
-                <input
-                  value={form.whatsapp}
-                  onChange={(e) => updateField("whatsapp", e.target.value)}
-                  placeholder="WhatsApp number (optional)"
-                  className="w-full rounded-2xl border border-[#d3e2dd] bg-[#fcfdfb] px-4 py-4 text-slate-900 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
-                />
-
+              <div>
                 <select
                   value={form.treatment}
                   onChange={(e) => updateField("treatment", e.target.value)}
@@ -878,70 +840,14 @@ export default function HomePageClient() {
                   required
                 >
                   <option value="">Select treatment</option>
-                  <option>Dental</option>
-                  <option>Hair transplant</option>
-                  <option>Eye treatment</option>
-                  <option>Women’s health / gynaecological procedure</option>
-                  <option>Cosmetic surgery</option>
-                  <option>Weight loss surgery</option>
-                  <option>Other</option>
+                  {TREATMENTS.map(treatment => <option key={treatment}>{treatment}</option>)}
                 </select>
               </div>
-
-              <div className="grid gap-4 md:grid-cols-2">
-                <select
-                  value={form.treatmentCity}
-                  onChange={(e) => updateField("treatmentCity", e.target.value)}
-                  className="w-full rounded-2xl border border-[#d3e2dd] bg-[#fcfdfb] px-4 py-4 text-slate-900 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
-                >
-                  <option value="">Where would you like treatment? (optional)</option>
-                  <option>Istanbul</option>
-                  <option>Open to guidance / not sure yet</option>
-                </select>
-
-                <select
-                  value={form.location}
-                  onChange={(e) => updateField("location", e.target.value)}
-                  className="w-full rounded-2xl border border-[#d3e2dd] bg-[#fcfdfb] px-4 py-4 text-slate-900 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
-                >
-                  <option value="">Where are you based? (optional)</option>
-                  <option>United Kingdom</option>
-                  <option>Europe</option>
-                  <option>Middle East</option>
-                  <option>United States</option>
-                  <option>Canada</option>
-                  <option>Other North America</option>
-                  <option>Asia-Pacific</option>
-                  <option>Africa</option>
-                  <option>South America</option>
-                  <option>Other</option>
-                </select>
-              </div>
-
-              <select
-                value={form.timeframe}
-                onChange={(e) => updateField("timeframe", e.target.value)}
-                className="w-full rounded-2xl border border-[#d3e2dd] bg-[#fcfdfb] px-4 py-4 text-slate-900 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
-              >
-                <option value="">When are you considering treatment? (optional)</option>
-                <option>As soon as possible</option>
-                <option>Within 1 month</option>
-                <option>Within 1–3 months</option>
-                <option>Just exploring options</option>
-              </select>
-
-              <textarea
-                value={form.note}
-                onChange={(e) => updateField("note", e.target.value)}
-                placeholder="Optional practical questions (no medical details, please)"
-                rows={3}
-                className="w-full rounded-2xl border border-[#d3e2dd] bg-[#fcfdfb] px-4 py-4 text-slate-900 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
-              />
 
               <p className="rounded-xl bg-[#f5faf8] px-3 py-3 text-xs leading-5 text-slate-600">Please do not include medical records, test results, diagnoses or other sensitive medical details here. Share those directly with your healthcare professional.</p>
 
               <div className="space-y-4 rounded-[24px] border border-[#dbe9e3] bg-[#f3faf7] p-5">
-                <p className="text-sm leading-6 text-slate-700">Free introduction. CareBridge receives referral commissions from its Turkish medical tourism partner when referred patients purchase services. We do not collect patient payments.</p>
+                <p className="text-sm leading-6 text-slate-700">Demand assessment only. No referral or appointment will be made at this stage.</p>
                 <label className="flex items-start gap-3 text-sm leading-6 text-slate-600"><input type="checkbox" required checked={form.adultConfirmed} onChange={(e) => updateField("adultConfirmed", e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#076b68]" /><span>I confirm that I am 18 or over.</span></label>
                 <label className="flex items-start gap-3 text-sm leading-6 text-slate-600">
                   <input
@@ -954,12 +860,7 @@ export default function HomePageClient() {
                     required
                   />
                   <span>
-                    I explicitly consent to CareBridge Health using my enquiry
-                    details (which may reveal my treatment interest) to respond
-                    and, where appropriate, sharing necessary details with an
-                    medical tourism partner in
-                    Turkey for an introduction. I understand I should
-                    share detailed medical information directly with my doctor.
+                    {CONSENT_TEXT}
                   </span>
                 </label>
 
@@ -1000,17 +901,16 @@ export default function HomePageClient() {
 
               <button
                 type="submit"
-                disabled={sending}
+                disabled={sending || !form.consentDataProcessing || !form.adultConfirmed || !form.consentDisclaimer}
                 className="w-full rounded-full bg-[#075f63] px-6 py-4 text-sm font-semibold text-white shadow-[0_10px_26px_rgba(7,95,99,0.16)] transition hover:-translate-y-0.5 hover:bg-[#064c50] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {sending ? "Sending..." : "Send my enquiry"}
               </button>
-            </form>
+            </form>}
 
             {submitted ? (
               <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
-                Your enquiry has been received. We’ll review it and get back
-                to you within 24 hours.
+                Your enquiry has been recorded. Reference: {reference}. You can request withdrawal via our privacy contact route.
               </div>
             ) : null}
           </div>

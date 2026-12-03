@@ -41,19 +41,19 @@ export default function Footer() {
 
             <ul className="mt-5 space-y-3 text-sm text-slate-600">
               <li>
-                <a href="/#services" className="transition hover:text-slate-900">
+                <Link href="/#services" className="transition hover:text-slate-900">
                   Treatments
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#process" className="transition hover:text-slate-900">
+                <Link href="/#process" className="transition hover:text-slate-900">
                   Process
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#why" className="transition hover:text-slate-900">
+                <Link href="/#why" className="transition hover:text-slate-900">
                   Why us
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href="/contact" className="transition hover:text-slate-900">Contact</Link>
@@ -69,9 +69,9 @@ export default function Footer() {
               <li><Link href="/medical-tourism-turkey-from-canada" className="transition hover:text-slate-900">Patients from Canada</Link></li>
               <li><Link href="/medical-tourism-turkey-from-europe" className="transition hover:text-slate-900">Patients from Europe</Link></li>
               <li>
-                <a href="/#form" className="transition hover:text-slate-900">
+                <Link href="/#form" className="transition hover:text-slate-900">
                   Free introduction
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

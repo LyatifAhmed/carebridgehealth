@@ -27,13 +27,11 @@ export default function ContactForm() {
   return (
     <form onSubmit={submit} className="mt-5 space-y-4 rounded-3xl border border-slate-200 bg-white p-5 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 md:p-6">
       <div className="hidden" aria-hidden="true"><label htmlFor={`${id}-website`}>Website</label><input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" /></div>
-      <div><label htmlFor={`${id}-name`} className="font-medium">Your name</label><input id={`${id}-name`} name="name" required maxLength={120} className={field} /></div>
       <div><label htmlFor={`${id}-email`} className="font-medium">Email address</label><input id={`${id}-email`} name="email" type="email" required maxLength={254} className={field} /></div>
-      <div><label htmlFor={`${id}-topic`} className="font-medium">Topic</label><select id={`${id}-topic`} name="topic" required className={field}><option>General enquiry</option><option>Privacy / data request</option><option>Website feedback</option><option>Other</option></select></div>
-      <div><label htmlFor={`${id}-message`} className="font-medium">Message</label><textarea id={`${id}-message`} name="message" required minLength={10} maxLength={5000} rows={4} className={field} /></div>
-      <p className="text-sm text-slate-600 dark:text-slate-300">We use your details to respond to your message. Read our <a className="underline" href="/privacy-policy">Privacy Policy</a>.</p>
+      <div><label htmlFor={`${id}-topic`} className="font-medium">Topic</label><select id={`${id}-topic`} name="topic" required className={field}><option>General enquiry</option><option>Privacy / data request</option><option>Website feedback</option><option>Withdraw consent</option></select></div>
+      <p className="text-sm text-slate-600 dark:text-slate-300">We use your email to respond to your request. Do not send medical information. For withdrawal, use the email address used in your original enquiry. Read our <a className="underline" href="/privacy-policy">Privacy Policy</a>.</p>
       <button type="submit" disabled={status === "sending"} className="rounded-full bg-slate-900 px-7 py-3 text-white dark:bg-sky-400 dark:text-slate-950 disabled:opacity-60">{status === "sending" ? "Sending…" : "Send message"}</button>
-      {status === "sent" && <p role="status" className="text-sm text-green-700 dark:text-green-400">Thank you. Your message has been sent.</p>}
+      {status === "sent" && <p role="status" className="text-sm text-green-700 dark:text-green-400">Your request has been recorded. We will verify your identity before acting.</p>}
       {status === "error" && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}
     </form>
   );

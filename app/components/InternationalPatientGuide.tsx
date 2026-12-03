@@ -72,7 +72,7 @@ export default function InternationalPatientGuide({ region }: { region: Internat
         </div>
         <div className="mt-12 rounded-3xl bg-[#075f63] p-8 text-white md:p-10">
           <h2 className="text-2xl font-semibold">Ready to ask about treatment in Turkey?</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/90">Tell us where you are based and what treatment you are interested in. It's free to enquire, and there is no obligation to proceed. Please do not share medical records in the enquiry form.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/90">Tell us what treatment you are interested in when enquiries reopen. It’s free to enquire, and there is no obligation to proceed. Please do not share medical records in the enquiry form.</p>
           <Link href="/#form" className="mt-5 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-teal-950">Start your enquiry</Link>
         </div>
       </section>
