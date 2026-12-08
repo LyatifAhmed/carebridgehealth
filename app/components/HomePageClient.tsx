@@ -35,7 +35,7 @@ const initialState: ConsultationForm = {
 
 const trustItems = [
   "UK-based, international support",
-  "Referral service, not a clinic",
+  "Enquiry service, not a clinic",
   "Established local medical network",
   "Patient privacy first",
 ];
@@ -44,7 +44,7 @@ const trustItems = [
 const heroStats = [
   { label: "Destinations", value: "Istanbul", icon: MapPin },
   { label: "Response target", value: "Within 24 hours", icon: Clock },
-  { label: "Model", value: "Free introduction", icon: ShieldCheck },
+  { label: "Model", value: "Free enquiry", icon: ShieldCheck },
 ];
 
 const treatmentCards = [
@@ -231,14 +231,14 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
           <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch lg:gap-10 xl:gap-12">
             <div className="max-w-2xl">
               <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-800">
-                UK-based · International patient referrals
+                UK-based · International patient enquiries
                 <span className="h-px w-9 bg-teal-600/70" />
               </p>
               <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-[clamp(2.6rem,3.45vw,3.5rem)]">
                 Your connection to medical professionals in Turkey
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-700">
-                Finding a clinic online is easy. Knowing who to contact can be harder. Our intended model is to introduce international patients to our medical tourism partner in Istanbul. Patient referrals are currently paused. Our partner coordinates doctor consultations and, if requested, optional travel services. Our introduction is free, with no obligation. We earn a referral commission from our Turkish medical tourism partner if referred patients purchase services.
+                Finding a clinic online is easy. Knowing who to contact can be harder. CareBridge Health helps international patients explore treatment options in Türkiye. Tell us what treatment you are considering and we will personally review your enquiry and respond about the available next steps. Sending an enquiry is free and without obligation.
               </p>
 
               <div className="mt-5 rounded-r-2xl border-l-[3px] border-teal-600 bg-[#f1faf7] px-5 py-3 dark:bg-[#173c3b]">
@@ -255,14 +255,14 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a href="#form" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#075f63] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-950/10 transition hover:bg-[#064c50]">
-                  Request a free introduction
+                  Send a free enquiry
                 </a>
                 <a href="#process" className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-white/80 px-7 py-3.5 text-sm font-semibold text-slate-900 transition hover:border-teal-500 hover:bg-white">
                   How it works
                 </a>
               </div>
               <p className="mt-4 max-w-xl rounded-2xl border border-teal-200 bg-white/80 px-4 py-3 text-sm leading-6 text-slate-700">
-                CareBridge provides marketing, introductions and referrals only. Our introduction is free to you; we earn referral commissions from our Turkish medical tourism partner, based on the services purchased by referred patients. The partner alone arranges appointments, treatment and optional travel. Treating clinicians provide medical advice and care. For adults aged 18 and over.
+                CareBridge is not a medical provider. We accept enquiries from adults aged 18 and over. Enquiries are reviewed individually; introductions, appointments and travel arrangements are not currently offered by CareBridge.
               </p>
             </div>
 
@@ -288,8 +288,8 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
 
           <div className="mt-12 grid gap-4 sm:grid-cols-3 lg:mt-16">
             {[
-              { title: "Start for free", desc: "Tell us what treatment you’re interested in. There’s no charge to send an enquiry or receive an introduction." },
-              { title: "We introduce you", desc: "We aim to reply within 24 hours and, with your permission, introduce you to our Turkish partner." },
+              { title: "Start for free", desc: "Tell us what treatment you’re interested in. There’s no charge to send an enquiry." },
+              { title: "We review your enquiry", desc: "We aim to reply within 24 hours with information about available next steps." },
               { title: "You decide", desc: "Ask questions, consider the options and only go ahead if you feel ready." },
             ].map((item) => (
               <ScrollReveal key={item.title} className="h-full">
@@ -344,7 +344,7 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-800">Your privacy matters</p>
             <h2 id="privacy-trust-title" className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-slate-950 md:text-4xl">Your medical information belongs between you and your doctor.</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">You don’t need to send us medical records, test results or your medical history to get started. Share those directly with your healthcare professional if needed. CareBridge uses your enquiry details only to assess demand and respond; referrals are paused.</p>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">You don’t need to send us medical records, test results or your medical history to get started. Share those directly with your healthcare professional if needed. CareBridge uses your enquiry details only to assess demand and respond.</p>
             <Link href="/privacy-policy" className="mt-5 inline-flex text-sm font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950">How we protect your information</Link>
           </div>
           <div className="grid gap-3">
@@ -574,7 +574,7 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
                 A personal connection, not an anonymous clinic search.
               </h2>
               <p className="mt-5 max-w-xl text-base leading-8 text-white/85">
-                Rather than leaving you to search through advertisements and social media, we introduce you to our Turkish medical tourism partner, who coordinates access to its healthcare network. You can ask about the clinician’s credentials, who will perform your procedure, costs and aftercare before deciding.
+                When exploring treatment options, you can contact authorised healthcare providers directly. You can ask about the clinician’s credentials, who will perform your procedure, costs and aftercare before deciding.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="#form" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-50">
@@ -606,7 +606,7 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
               Explore treatment in Istanbul
             </h2>
             <p className="mt-5 text-base leading-8 text-slate-600">
-              Our current patient referrals focus on Istanbul, through our Turkish partner’s network of providers across selected treatment pathways.
+              Our information currently focuses on Istanbul and selected treatment categories.
             </p>
           </div>
 
@@ -683,7 +683,7 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
 
             <p className="mt-6 text-base leading-8 text-slate-600">
               For patients seeking a more private, carefully handled experience,
-              we can introduce you to our Turkish partner for selected women’s health enquiries.
+              you can submit a general enquiry about selected women’s health treatment categories.
             </p>
 
             <div className="mt-8 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
@@ -791,14 +791,14 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
             </h2>
 
             <p className="mt-5 max-w-lg text-base leading-8 text-slate-600">
-              Choose a treatment and leave your contact details. This is a demand enquiry only; your information will not be sent to any Turkish partner.
+              Choose a treatment and leave your contact details. We will review your enquiry and respond. Your information will not be sent to any Turkish partner.
             </p>
 
             <div className="mt-8 grid gap-3 text-sm text-slate-700">
               {[
                 "Free to enquire — no obligation",
                 "Private and discreet",
-                "UK-based referral",
+                "UK-based enquiry service",
                 "No transfer to Turkish partners",
               ].map((item) => (
                 <div
@@ -847,7 +847,7 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
               <p className="rounded-xl bg-[#f5faf8] px-3 py-3 text-xs leading-5 text-slate-600">Please do not include medical records, test results, diagnoses or other sensitive medical details here. Share those directly with your healthcare professional.</p>
 
               <div className="space-y-4 rounded-[24px] border border-[#dbe9e3] bg-[#f3faf7] p-5">
-                <p className="text-sm leading-6 text-slate-700">Demand assessment only. No referral or appointment will be made at this stage.</p>
+                <p className="text-sm leading-6 text-slate-700">We review enquiries individually. Submitting this form does not arrange a referral or appointment; referral services are not currently available.</p>
                 <label className="flex items-start gap-3 text-sm leading-6 text-slate-600"><input type="checkbox" required checked={form.adultConfirmed} onChange={(e) => updateField("adultConfirmed", e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#076b68]" /><span>I confirm that I am 18 or over.</span></label>
                 <label className="flex items-start gap-3 text-sm leading-6 text-slate-600">
                   <input
@@ -875,7 +875,7 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
                     required
                   />
                   <span>
-                    I understand CareBridge Health provides marketing, introductions and referrals only. It does not arrange appointments, treatment or travel. Its Turkish partner handles these arrangements and treating clinicians provide medical care.
+                    I understand that this is an enquiry only. CareBridge Health does not arrange referrals, appointments, treatment or travel at this stage. Only qualified healthcare professionals provide medical advice and care.
                   </span>
                 </label>
               </div>
@@ -918,8 +918,7 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
       </section>
 
       <section className="mx-auto max-w-5xl px-6 py-14 text-sm leading-7 text-slate-500">
-        CareBridge Health is not a clinic or medical provider. We act as an
-        introduction service referring patients to our Turkish medical tourism partner. The partner coordinates appointments and optional travel; treating clinicians are responsible for clinical decisions, treatment and aftercare. Our introduction service is free to patients. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
+        CareBridge Health is not a clinic or medical provider. We accept free enquiries about treatment interests and respond individually. Referral services are not currently available. Treating clinicians are responsible for clinical decisions, treatment and aftercare. We do not collect patient payments.
       </section>
     </main>
   );
