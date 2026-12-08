@@ -20,15 +20,15 @@ export default function InternationalPatientGuide({ region }: { region: Internat
             <Link href="/" className="underline underline-offset-4">Home</Link><span aria-hidden="true">/</span>
             {region === "global" ? <span>International patient guide</span> : <><Link href="/medical-tourism-turkey" className="underline underline-offset-4">International patients</Link><span aria-hidden="true">/</span><span>{guide.label}</span></>}
           </nav>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal-800 dark:text-teal-200">UK-based referral · International patients</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal-800 dark:text-teal-200">UK-based enquiries · International patients</p>
           <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-[-0.045em] md:text-6xl">{guide.heading}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-700 dark:text-slate-200">{guide.intro}</p>
           <p className="mt-4 max-w-3xl text-base leading-7 text-slate-700 dark:text-slate-200">Our medical tourism partner in Istanbul connects patients with its established healthcare network. Optional flight tickets, accommodation and airport transfers can be arranged separately by the partner on request; you can also book independently.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/#form" className="rounded-full bg-[#075f63] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#064c50]">Send a free enquiry</Link>
-            <Link href="/how-treatment-in-turkey-works" className="rounded-full border border-teal-200 bg-white px-7 py-3.5 text-sm font-semibold text-teal-950 hover:border-teal-500">How referrals work</Link>
+            <Link href="/how-treatment-in-turkey-works" className="rounded-full border border-teal-200 bg-white px-7 py-3.5 text-sm font-semibold text-teal-950 hover:border-teal-500">How it works</Link>
           </div>
-          <p className="mt-5 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-300">Referral service for adults aged 18 and over, not a clinic. Our introduction is free; CareBridge earns referral commissions from its Turkish medical tourism partner when referred patients purchase services. Medical assessment and treatment are provided by healthcare professionals. No clinical outcomes or prices are guaranteed.</p>
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-300">Free enquiries for adults aged 18 and over, not a clinic. We review enquiries individually; referrals and bookings are not currently available. Medical assessment and treatment are provided by healthcare professionals. No clinical outcomes or prices are guaranteed.</p>
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-6 py-14 md:py-20">
@@ -72,7 +72,7 @@ export default function InternationalPatientGuide({ region }: { region: Internat
         </div>
         <div className="mt-12 rounded-3xl bg-[#075f63] p-8 text-white md:p-10">
           <h2 className="text-2xl font-semibold">Ready to ask about treatment in Turkey?</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/90">Tell us what treatment you are interested in when enquiries reopen. It’s free to enquire, and there is no obligation to proceed. Please do not share medical records in the enquiry form.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/90">Tell us what treatment you are interested in and we will personally review your enquiry. It’s free to enquire, and there is no obligation to proceed. Please do not share medical records in the enquiry form.</p>
           <Link href="/#form" className="mt-5 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-teal-950">Start your enquiry</Link>
         </div>
       </section>
