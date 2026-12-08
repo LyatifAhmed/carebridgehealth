@@ -50,9 +50,14 @@ function formatRecord(subject: string, text: string) {
 
 export async function storeControllerRecord(subject: string, text: string) {
   if (!enquiryStorageReady()) return false;
+  const record = JSON.parse(text) as Record<string, unknown>;
+  const replyTo = record.email;
+  // Both enquiry routes validate the email; reject unsafe or multiple addresses here too.
+  if (typeof replyTo !== "string" || replyTo.length > 254 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(replyTo)) return false;
   const result = await new Resend(process.env.RESEND_API_KEY).emails.send({
     from: process.env.CONSULTATION_FROM_EMAIL!,
     to: controllerEmail(),
+    replyTo,
     subject,
     ...formatRecord(subject, text),
   });
