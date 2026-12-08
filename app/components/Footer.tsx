@@ -11,12 +11,12 @@ export default function Footer() {
             </h3>
 
             <p className="mt-4 text-sm leading-6 text-slate-600">
-              UK-based marketing, introduction and referral service for international
+              UK-based information and enquiry platform for international
               patients exploring treatment in Turkey.
             </p>
 
             <p className="mt-4 text-sm text-slate-500">
-              UK-based • Istanbul referrals
+              UK-based • International enquiries
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -70,7 +70,7 @@ export default function Footer() {
               <li><Link href="/medical-tourism-turkey-from-europe" className="transition hover:text-slate-900">Patients from Europe</Link></li>
               <li>
                 <Link href="/#form" className="transition hover:text-slate-900">
-                  Free introduction
+                  Free enquiry
                 </Link>
               </li>
             </ul>
@@ -116,7 +116,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 rounded-[24px] border border-slate-200 bg-white/80 p-5 text-sm leading-6 text-slate-600">
-          CareBridge Health is limited to marketing, introductions and referrals. We do not arrange doctor appointments, treatment or travel. These arrangements are made solely by our Turkish medical tourism partner; treating clinicians provide treatment and aftercare. Our introduction service is free to adults aged 18 and over. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments. We are not a
+          CareBridge Health accepts free enquiries from adults aged 18 and over and responds individually. We do not currently offer referrals or arrange appointments, treatment or travel. We do not collect patient payments. We are not a
           clinic or medical provider, and we do not provide medical advice,
           diagnosis, or treatment. Any clinical assessment, treatment planning,
           and medical services are provided by independent third-party medical
@@ -127,7 +127,7 @@ export default function Footer() {
           <div className="space-y-1">
             <p>© {new Date().getFullYear()} CareBridge Health</p>
             <p className="text-xs text-slate-400">
-              Commercial referral service · Adults 18+ · Not a medical provider.
+              Free enquiry service · Adults 18+ · Not a medical provider.
             </p>
           </div>
 
