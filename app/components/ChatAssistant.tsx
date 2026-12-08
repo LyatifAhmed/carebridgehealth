@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 const answers = [
-  ["How it works", "CareBridge provides general information and measures demand. Patient referrals are paused; no details go to Turkey."],
+  ["How it works", "Submit a free enquiry about your treatment interest. We review each enquiry personally and respond about available next steps. We do not currently arrange referrals or send your details to Turkey."],
   ["What do you arrange?", "CareBridge does not arrange appointments, treatment or travel. Only independent authorised providers may arrange these."],
   ["Do you charge patients?", "CareBridge does not collect patient payments. Its future referral model may earn commissions from its Turkish partner."],
   ["Is Antalya available?", "No. Antalya operations and new partner applications are paused."],
