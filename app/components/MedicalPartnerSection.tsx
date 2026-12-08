@@ -11,7 +11,7 @@ export default function MedicalPartnerSection() {
             Our medical tourism partner in Istanbul
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-600">
-            Our Turkish medical tourism partner coordinates access to healthcare professionals in its network. Ask for the company’s current Turkish health tourism intermediary authorisation, issuing authority and reference number before proceeding. CareBridge introduces patients to that company; the company coordinates doctor appointments. Medical decisions remain with the treating clinician.
+            Our Turkish medical tourism partner coordinates access to healthcare professionals in its network. Ask for the company’s current Turkish health tourism intermediary authorisation, issuing authority and reference number before proceeding. CareBridge accepts general enquiries; introductions are not currently available. Medical decisions remain with the treating clinician.
           </p>
         </div>
         <div className="grid overflow-hidden rounded-[30px] border border-slate-200 bg-[#fbfaf7] shadow-sm md:grid-cols-[0.85fr_1.5fr]">
@@ -19,7 +19,7 @@ export default function MedicalPartnerSection() {
             <div className="flex h-28 w-28 items-center justify-center rounded-full border border-slate-200 bg-white/70">
               <UserRound className="h-14 w-14" strokeWidth={1.1} aria-hidden="true" />
             </div>
-            <p className="text-center text-xs font-medium tracking-wide">Provider details available during enquiry</p>
+            <p className="text-center text-xs font-medium tracking-wide">Check provider identity and authorisation before proceeding</p>
           </div>
           <div className="flex flex-col justify-center p-7 md:p-11">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800">Medical tourism partner · Istanbul</p>
@@ -29,7 +29,7 @@ export default function MedicalPartnerSection() {
               The partner coordinates appointments within its network. CareBridge does not appoint or verify treating clinicians. Patients should request the treating clinician’s identity, credentials and provider details from the partner before proceeding. Clinical assessment, suitability, procedures and aftercare are the responsibility of the healthcare provider.
             </p>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
-              CareBridge is a marketing, introduction and referral business, not a clinic or an independent credential verification service. Patients should check the treating provider’s credentials and authorisations before committing. Our introduction service is free to patients. We receive a referral commission from our Turkish medical tourism partner based on the value of services purchased by referred patients. We do not collect patient payments.
+              CareBridge is an information and enquiry platform, not a clinic or an independent credential verification service. Patients should check the treating provider’s credentials and authorisations before committing. Enquiries are free; referrals are not currently available. We do not collect patient payments.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="/#form" className="inline-flex items-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">
