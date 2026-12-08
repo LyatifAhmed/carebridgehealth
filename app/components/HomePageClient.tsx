@@ -235,10 +235,10 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
                 <span className="h-px w-9 bg-teal-600/70" />
               </p>
               <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-[clamp(2.6rem,3.45vw,3.5rem)]">
-                Your connection to medical professionals in Turkey
+                Your connection to healthcare in Turkey
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-700">
-                Finding a clinic online is easy. Knowing who to contact can be harder. CareBridge Health helps international patients explore treatment options in Türkiye. Tell us what treatment you are considering and we will personally review your enquiry and respond about the available next steps. Sending an enquiry is free and without obligation.
+                Finding a clinic online is easy. Knowing where to start can be harder. CareBridge Health is a UK-based platform helping international patients explore treatment options in Turkey. Tell us what treatment you are considering. We will personally review your enquiry and get in touch to discuss the available next steps. Free, confidential and without obligation.
               </p>
 
               <div className="mt-5 rounded-r-2xl border-l-[3px] border-teal-600 bg-[#f1faf7] px-5 py-3 dark:bg-[#173c3b]">
@@ -255,14 +255,14 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a href="#form" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#075f63] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-950/10 transition hover:bg-[#064c50]">
-                  Send a free enquiry
+                  Start your free enquiry
                 </a>
                 <a href="#process" className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-white/80 px-7 py-3.5 text-sm font-semibold text-slate-900 transition hover:border-teal-500 hover:bg-white">
                   How it works
                 </a>
               </div>
               <p className="mt-4 max-w-xl rounded-2xl border border-teal-200 bg-white/80 px-4 py-3 text-sm leading-6 text-slate-700">
-                CareBridge is not a medical provider. We accept enquiries from adults aged 18 and over. Enquiries are reviewed individually; introductions, appointments and travel arrangements are not currently offered by CareBridge.
+                Free enquiries for adults aged 18 and over. CareBridge provides general information, not medical advice.
               </p>
             </div>
 
@@ -288,9 +288,9 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
 
           <div className="mt-12 grid gap-4 sm:grid-cols-3 lg:mt-16">
             {[
-              { title: "Start for free", desc: "Tell us what treatment you’re interested in. There’s no charge to send an enquiry." },
-              { title: "We review your enquiry", desc: "We aim to reply within 24 hours with information about available next steps." },
-              { title: "You decide", desc: "Ask questions, consider the options and only go ahead if you feel ready." },
+              { title: "Tell us what you’re looking for", desc: "Select the treatment you are interested in and submit your free enquiry." },
+              { title: "Personal enquiry review", desc: "We personally review your request and contact you to understand your enquiry." },
+              { title: "Discuss your next steps", desc: "We explain what information and next steps are available, without any obligation." },
             ].map((item) => (
               <ScrollReveal key={item.title} className="h-full">
                 <div className="h-full rounded-[24px] border border-slate-200/85 bg-white/85 p-6 shadow-[0_10px_35px_rgba(15,23,42,0.04)]">
@@ -344,7 +344,7 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-800">Your privacy matters</p>
             <h2 id="privacy-trust-title" className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-slate-950 md:text-4xl">Your medical information belongs between you and your doctor.</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">You don’t need to send us medical records, test results or your medical history to get started. Share those directly with your healthcare professional if needed. CareBridge uses your enquiry details only to assess demand and respond.</p>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">You don’t need to send us medical records, test results or your medical history to get started. Share those directly with your healthcare professional if needed. CareBridge uses your enquiry details to respond and understand interest in treatment.</p>
             <Link href="/privacy-policy" className="mt-5 inline-flex text-sm font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950">How we protect your information</Link>
           </div>
           <div className="grid gap-3">
@@ -791,7 +791,7 @@ export default function HomePageClient({ enquiriesEnabled }: { enquiriesEnabled:
             </h2>
 
             <p className="mt-5 max-w-lg text-base leading-8 text-slate-600">
-              Choose a treatment and leave your contact details. We will review your enquiry and respond. Your information will not be sent to any Turkish partner.
+              Choose a treatment and leave your contact details. We will personally review your enquiry and get in touch. Your information will not be sent to any Turkish partner.
             </p>
 
             <div className="mt-8 grid gap-3 text-sm text-slate-700">
